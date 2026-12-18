@@ -1,6 +1,6 @@
 ---
 title: "Warcrow in 2026: every miniature release, month by month"
-excerpt: "From the Clouded in January to the Beasteed Riders in December: 38 releases, the arrival of Mounthaven and the Red Caps, and a full year of new miniatures."
+excerpt: "From the Clouded in January to the Beasteed Riders in December: 39 releases, the arrival of Mounthaven and the Red Caps, and a full year of new miniatures."
 category: "Miniatures"
 date: "2026-12-18"
 readingTime: "6 min"
@@ -8,7 +8,7 @@ image: "/images/warcrow-2026-year-in-review.svg"
 featured: true
 ---
 
-2026 was the year Warcrow grew. Corvus Belli brought out 38 releases over twelve months. Two whole new armies reached the table: the **Mounthaven** dwarves in April and the **Red Caps** in November. Every established faction also got new characters, support pieces or heavy hitters.
+2026 was the year Warcrow grew. Corvus Belli brought out 39 releases over twelve months. Two whole new armies reached the table: the **Mounthaven** dwarves in April and the **Red Caps** in November. Every established faction also got new characters, support pieces or heavy hitters.
 
 Here is every miniature release of the year, month by month.
 
@@ -126,12 +126,13 @@ The Red Caps arrived as a whole new army. The Action Pack includes Nuada, Plaf, 
 
 ## December
 
-The year closed with Mounthaven cavalry and two new Northern Tribes pieces.
+The year closed with Mounthaven cavalry, two new Northern Tribes pieces and a new Hegemony character.
 
 <div class="release-grid">
 <figure><img src="/images/warcrow-2026/beasteed-riders.webp" alt="Beasteed Riders miniature" loading="lazy" /><figcaption><strong>Beasteed Riders</strong><span>Mounthaven</span></figcaption></figure>
 <figure><img src="/images/warcrow-2026/hersir-and-tattooist.webp" alt="Hersir & Tattooist miniature" loading="lazy" /><figcaption><strong>Hersir & Tattooist</strong><span>Northern Tribes</span></figcaption></figure>
 <figure><img src="/images/warcrow-2026/contender.webp" alt="Contender miniature" loading="lazy" /><figcaption><strong>Contender</strong><span>Northern Tribes</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/aide.webp" alt="Aide miniature" loading="lazy" /><figcaption><strong>Aide</strong><span>Hegemony</span></figcaption></figure>
 </div>
 
 ## The year in numbers
