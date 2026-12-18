@@ -14,7 +14,7 @@ const displayDate = new Intl.DateTimeFormat("en", {
 <!doctype html>
 <html lang="en">
   <head>
-    <SiteMeta description="Read the latest updates from the world of Warcrow on Lindwurm Herald." />
+    <SiteMeta />
   </head>
   <body>
     <SiteHeader />
@@ -23,7 +23,7 @@ const displayDate = new Intl.DateTimeFormat("en", {
       <section class="intro compact" aria-label="Introduction">
         <div class="section-heading">
           <p>Latest updates</p>
-          <h1>Lindwurm news</h1>
+          <h1>Warcrow news from Lindwurm</h1>
           <span>Read the latest updates from the world of Warcrow.</span>
         </div>
       </section>
@@ -40,10 +40,10 @@ const displayDate = new Intl.DateTimeFormat("en", {
                 <p>{entry.excerpt}</p>
                 <div class="meta">
                   <span>{entry.readingTime}</span>
-                  <span>{displayDate.format(new Date(entry.date))}</span>
+                  <time datetime={entry.date}>{displayDate.format(new Date(entry.date))}</time>
                 </div>
               </header>
-              <img src={entry.image} alt="" loading={index === 0 ? "eager" : "lazy"} />
+              <img src={entry.image} alt={entry.coverAlt ?? entry.title} loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : undefined} />
               <div class="copy">
                 <Content />
                 <p><a class="text-link" href={`/news/${entry.slug}/`}>Open this article on its own page</a></p>

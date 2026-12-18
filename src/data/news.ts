@@ -4,6 +4,10 @@ export type NewsItem = {
   excerpt: string;
   category: "Miniatures" | "Rules" | "Lore" | "Painting" | "Events";
   date: string;
+  /** Optional: date of the last real change to the article (YYYY-MM-DD). */
+  updated?: string;
+  /** Optional: description of the cover image for search engines and screen readers. */
+  coverAlt?: string;
   readingTime: string;
   image: string;
   featured?: boolean;

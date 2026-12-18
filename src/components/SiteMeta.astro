@@ -3,18 +3,30 @@ type Props = {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article";
   publishedTime?: string;
-  jsonLd?: Record<string, unknown>;
+  modifiedTime?: string;
+  section?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
 };
 
+const defaultTitle = "Lindwurm Herald | Unofficial Warcrow news, releases and rules";
+const defaultDescription =
+  "Unofficial Warcrow news: new miniature releases, rules notes, lore and campaign reports from the world of Lindwurm.";
+
 const {
-  title = "Lindwurm Herald",
-  description = "Unofficial Warcrow news, miniature previews, rules notes, lore fragments, and campaign reports.",
+  title = defaultTitle,
+  description = defaultDescription,
   image = "/images/warcrow-battleline.svg",
+  imageAlt = "Lindwurm Herald, unofficial Warcrow news",
   type = "website",
   publishedTime,
-  jsonLd,
+  modifiedTime,
+  section,
+  noindex = false,
+  jsonLd = [],
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://lindwurmherald.com");
@@ -24,29 +36,53 @@ const canonical = new URL(Astro.url.pathname, site).href;
 const imageName = image.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "warcrow-battleline";
 const shareImage = new URL(`/og/${imageName}.png`, site).href;
 
-const siteJsonLd = {
+// One graph per page: the site and its publisher, plus whatever the page adds (article, breadcrumbs).
+const organizationId = new URL("/#organization", site).href;
+const websiteId = new URL("/#website", site).href;
+const graph = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Lindwurm Herald",
-  alternateName: "Lindwurm News",
-  url: site.href,
-  description: "Unofficial Warcrow news: miniature releases, rules notes, lore and campaign reports.",
-  inLanguage: "en",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "Lindwurm Herald",
+      url: site.href,
+      logo: {
+        "@type": "ImageObject",
+        url: new URL("/images/compass-rose.svg", site).href,
+      },
+      description: "Independent, unofficial news site about the Warcrow miniatures game by Corvus Belli.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: "Lindwurm Herald",
+      alternateName: ["Lindwurm News", "lindwurmherald.com"],
+      url: site.href,
+      description: defaultDescription,
+      inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+    ...jsonLd,
+  ],
 };
 ---
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta
+  name="robots"
+  content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+/>
 <meta name="theme-color" content="#080c0d" />
 <meta name="color-scheme" content="dark" />
-<link rel="canonical" href={canonical} />
+{!noindex && <link rel="canonical" href={canonical} />}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title="Lindwurm Herald" href={new URL("/rss.xml", site).href} />
-<title>{title}</title>
 
 <meta property="og:site_name" content="Lindwurm Herald" />
 <meta property="og:locale" content="en_US" />
@@ -55,13 +91,19 @@ const siteJsonLd = {
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={shareImage} />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{(modifiedTime ?? publishedTime) && <meta property="article:modified_time" content={modifiedTime ?? publishedTime} />}
+{section && <meta property="article:section" content={section} />}
+{type === "article" && <meta property="article:tag" content="Warcrow" />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={shareImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? siteJsonLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
