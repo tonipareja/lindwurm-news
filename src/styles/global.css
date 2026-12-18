@@ -680,3 +680,46 @@ h3 a:hover,
 .open-post h2 a:hover {
   color: var(--gold);
 }
+
+.copy ul,
+.copy ol {
+  margin: 0;
+  padding-left: 1.3em;
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.copy li + li {
+  margin-top: 6px;
+}
+
+.copy li strong,
+.copy p strong {
+  color: var(--ink);
+}
+
+.copy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.copy th,
+.copy td {
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+}
+
+.copy th {
+  color: var(--gold);
+  background: var(--surface-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.copy td {
+  color: var(--ink);
+}
