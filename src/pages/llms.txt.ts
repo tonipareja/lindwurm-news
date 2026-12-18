@@ -3,7 +3,7 @@ import { news } from "../data/news";
 
 // A plain-text index of the site for AI assistants (see llmstxt.org).
 export function GET(context: APIContext) {
-  const site = context.site ?? new URL("https://lindwurm-news.vercel.app");
+  const site = context.site ?? new URL("https://lindwurmherald.com");
   const url = (path: string) => new URL(path, site).href;
 
   const lines = [
