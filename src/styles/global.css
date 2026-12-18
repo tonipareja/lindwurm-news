@@ -757,3 +757,9 @@ h3 a:hover,
   font-size: 0.85rem;
   text-align: center;
 }
+
+/* Article titles: large, but not poster-sized, so long headlines stay readable. */
+.article-page header h1 {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.06;
+}
