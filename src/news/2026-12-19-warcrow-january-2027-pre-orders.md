@@ -29,7 +29,7 @@ Rasha's profile is **not in Warcrow Army yet**, so these details come from the r
 
 ## Overseer: a new miniature and a new role
 
-The Overseer is already in Warcrow Army: his profile has been there since the Red Caps launched in November. What changes in January is not only that he gets a miniature. According to the release description, his profile will be **updated when the model comes out**, and the new version plays a different role.
+The Overseer is not a new unit. His profile has been in Warcrow Army since his card first came out, back when the Red Caps were still part of the Scions of Yaldabaoth, before they became an army of their own. What changes in January is not only that he gets a miniature. According to the release description, his profile will be **updated when the model comes out**, and the new version plays a different role.
 
 This is the card as it stands today:
 
