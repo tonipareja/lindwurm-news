@@ -1,4 +1,5 @@
 ---
+import ImageLightbox from "../components/ImageLightbox.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import { newsEntries } from "../data/news";
@@ -54,5 +55,6 @@ const displayDate = new Intl.DateTimeFormat("en", {
         }
       </section>
     </main>
+    <ImageLightbox />
   </body>
 </html>
