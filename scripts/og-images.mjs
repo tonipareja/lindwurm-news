@@ -12,7 +12,7 @@ const defaultImage = "/images/warcrow-battleline.svg";
 
 const covers = new Set([defaultImage]);
 for (const file of await readdir(newsDir)) {
-  if (!file.endsWith(".md")) continue;
+  if (!/\.mdx?$/.test(file)) continue;
   const text = await readFile(path.join(newsDir, file), "utf8");
   const match = text.match(/^image:\s*"?([^"\n]+)"?/m);
   if (match) covers.add(match[1].trim());

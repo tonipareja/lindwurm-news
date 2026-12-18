@@ -7,11 +7,11 @@ import sitemap from "@astrojs/sitemap";
 // so the sitemap tells search engines which pages are new or changed.
 const articleDates = new Map();
 for (const file of readdirSync(new URL("./src/news/", import.meta.url))) {
-  if (!file.endsWith(".md")) continue;
+  if (!/\.mdx?$/.test(file)) continue;
   const text = readFileSync(new URL(`./src/news/${file}`, import.meta.url), "utf8");
   const updated = text.match(/^updated:\s*"?([\d-]+)"?/m)?.[1];
   const date = text.match(/^date:\s*"?([\d-]+)"?/m)?.[1];
-  if (updated || date) articleDates.set(`/news/${file.replace(/\.md$/, "")}/`, updated ?? date);
+  if (updated || date) articleDates.set(`/news/${file.replace(/\.mdx?$/, "")}/`, updated ?? date);
 }
 const latestDate = [...articleDates.values()].sort().at(-1);
 

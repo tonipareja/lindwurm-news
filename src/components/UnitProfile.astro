@@ -1,0 +1,454 @@
+---
+// A Warcrow unit profile card, built from data, for use in .mdx news posts:
+//
+//   import UnitProfile from "../components/UnitProfile.astro";
+//   <UnitProfile profile={{ name: "...", cost: 35, ... }} />
+//
+// In switch and skill text, {hit}, {special}, {block}, {lightning} or a die
+// colour such as {red} becomes the matching symbol.
+import Symbol from "./Symbol.astro";
+import { symbolNames, type SymbolName } from "../data/symbols";
+
+type Switch = { cost: SymbolName[]; text: string };
+type Roll = {
+  kind: "melee" | "ranged" | "defence";
+  /** Range in strides, for ranged attacks. */
+  range?: number;
+  /** What it costs to add the bonus dice, e.g. ["lightning"]. */
+  cost?: SymbolName[];
+  bonus?: SymbolName[];
+  dice: SymbolName[];
+  switches?: Switch[];
+};
+type CombatLine = {
+  /** Miniatures needed for this line, e.g. "2+" or "1". Leave out for single-line profiles. */
+  troops?: string;
+  rolls: Roll[];
+  /** The number in the compass at the end of the line. */
+  conquest: number | string;
+};
+type Skill = {
+  name: string;
+  /** When or how often it applies, shown in italics. */
+  timing?: string;
+  /** One paragraph per line. */
+  text: string;
+};
+
+export type Profile = {
+  name: string;
+  faction: string;
+  cost: number;
+  image?: string;
+  mov: string;
+  w: number;
+  wp: SymbolName[];
+  mor: number;
+  avb: number;
+  /** First keyword line, e.g. ["Cavalry", "Dwarf"]. */
+  keywords: string[];
+  /** Second keyword line, e.g. ["Fearless"] or ["Preferred terrain (Rugged)"]. */
+  abilities?: string[];
+  lines: CombatLine[];
+  skills?: Skill[];
+  /** For characters that join units: what they add to the unit. */
+  joined?: { mor?: string; conquest?: string; skills?: Skill[] };
+  size: number;
+  version: string;
+};
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+
+// Splits "Cancel 1 {hit} from your attacker" into text and symbols.
+function parts(text: string) {
+  return text.split(/\{(\w+)\}/).map((part, index) =>
+    index % 2 === 1 && (symbolNames as readonly string[]).includes(part)
+      ? { symbol: part as SymbolName }
+      : { text: part },
+  );
+}
+
+const rollNames = { melee: "Melee", ranged: "Ranged", defence: "Defence" };
+const movMatch = profile.mov.match(/^(.*?)\s*\((\d+)\)$/);
+---
+
+<figure class="unit-profile" aria-label={`${profile.name} unit profile`}>
+  <div class="up-head">
+    <span class="up-cost" title="Points">{profile.cost}</span>
+    {profile.image && <img class="up-portrait" src={profile.image} alt="" loading="lazy" />}
+    <div class="up-banner">
+      <strong>{profile.name}</strong>
+      <span>{profile.faction}</span>
+    </div>
+  </div>
+
+  <table class="up-stats">
+    <thead>
+      <tr><th>MOV</th><th>W</th><th>WP</th><th>MOR</th><th>AVB</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{movMatch ? <>{movMatch[1]}{" "}<span class="up-bracket">[{movMatch[2]}]</span></> : profile.mov}</td>
+        <td>{profile.w}</td>
+        <td>{profile.wp.map((name) => <Symbol name={name} />)}</td>
+        <td>{profile.mor}</td>
+        <td>{profile.avb}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="up-keywords">
+    <span>{profile.keywords.join(", ")}</span>
+    {profile.abilities && <span>{profile.abilities.join(", ")}</span>}
+  </div>
+
+  {profile.lines.map((line) => (
+    <section class="up-line" aria-label={line.troops ? `With ${line.troops} miniatures` : "Combat profile"}>
+      <div class="up-line-bar" style={`--rolls: ${line.rolls.length}`}>
+        {line.troops ? <span class="up-troops" title="Miniatures in the unit">{line.troops}</span> : <span></span>}
+        {line.rolls.map((roll) => (
+          <span class="up-roll-head">
+            <span class="up-roll-type">{rollNames[roll.kind]}{roll.range && ` ${roll.range}`}</span>
+            {roll.cost?.map((name) => <Symbol name={name} />)}
+            {roll.bonus && roll.bonus.length > 0 && <>+ {roll.bonus.map((name) => <Symbol name={name} />)}</>}
+          </span>
+        ))}
+        <span class="up-conquest" title="Conquest value">{line.conquest}</span>
+      </div>
+      <div class="up-rolls" style={`--rolls: ${line.rolls.length}`}>
+        {line.rolls.map((roll) => (
+          <div class="up-roll">
+            <span class="up-roll-label">{rollNames[roll.kind]}</span>
+            <div class="up-dice">{roll.dice.map((name) => <Symbol name={name} />)}</div>
+            {roll.switches?.map((sw) => (
+              <div class="up-switch">
+                <span class="up-switch-cost">{sw.cost.map((name) => <Symbol name={name} />)}</span>
+                <span class="up-switch-text">
+                  {parts(sw.text).map((part) => ("symbol" in part ? <Symbol name={part.symbol!} /> : part.text))}
+                </span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  {profile.skills?.map((skill) => (
+    <div class="up-skill">
+      <strong>{skill.name}</strong>
+      {skill.timing && <em>{skill.timing}</em>}
+      {skill.text.split("\n").map((paragraph) => (
+        <p>{parts(paragraph).map((part) => ("symbol" in part ? <Symbol name={part.symbol!} /> : part.text))}</p>
+      ))}
+    </div>
+  ))}
+
+  {profile.joined && (
+    <div class="up-joined">
+      <div class="up-joined-head">
+        <strong>When joined to a unit</strong>
+        <span>
+          {profile.joined.mor && <>MOR {profile.joined.mor}</>}
+          {profile.joined.conquest && <> · Conquest {profile.joined.conquest}</>}
+        </span>
+      </div>
+      {profile.joined.skills?.map((skill) => (
+        <div class="up-skill">
+          <strong>{skill.name}</strong>
+          {skill.timing && <em>{skill.timing}</em>}
+          {skill.text.split("\n").map((paragraph) => (
+            <p>{parts(paragraph).map((part) => ("symbol" in part ? <Symbol name={part.symbol!} /> : part.text))}</p>
+          ))}
+        </div>
+      ))}
+    </div>
+  )}
+
+  <div class="up-foot">
+    <span>Unit size: {profile.size}</span>
+    <span>v{profile.version}</span>
+  </div>
+</figure>
+
+<style>
+  .unit-profile {
+    max-width: 640px;
+    margin: 8px 0;
+    overflow: hidden;
+    color: #1d1a14;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+      #e9e2d0;
+    border: 1px solid #b59a5a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    font-size: 0.95rem;
+  }
+
+  .up-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 10px 0;
+  }
+
+  .up-cost {
+    align-self: stretch;
+    display: grid;
+    place-items: start center;
+    min-width: 48px;
+    padding-top: 4px;
+    color: #f7ecc8;
+    background: linear-gradient(180deg, #b8892e, #8a6420);
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .up-portrait {
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    object-fit: cover;
+    border: 3px solid #b8892e;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .up-banner {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+    padding: 10px 16px;
+    text-align: right;
+    background: linear-gradient(90deg, #1d4a3d, #2a5d4c);
+    border: 2px solid #b8892e;
+    clip-path: polygon(0 0, 97% 0, 100% 50%, 97% 100%, 0 100%);
+  }
+
+  .up-banner strong {
+    color: #f0c75e;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .up-banner span {
+    color: #d9e6dc;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  :global(.copy) .up-stats {
+    width: calc(100% - 32px);
+    margin: 4px 16px 0;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  :global(.copy) .up-stats th,
+  :global(.copy) .up-stats td {
+    padding: 4px 6px;
+    border: 0;
+    text-align: center;
+  }
+
+  :global(.copy) .up-stats th {
+    color: #f0c75e;
+    background: #111;
+    font-size: 0.78rem;
+  }
+
+  :global(.copy) .up-stats td {
+    color: #1d1a14;
+    background: transparent;
+    font-weight: 700;
+    border-bottom: 2px solid #c79b3b;
+  }
+
+  .up-bracket {
+    font-weight: 400;
+  }
+
+  .up-keywords {
+    display: grid;
+    padding: 6px 16px 10px;
+    text-align: right;
+    font-style: italic;
+  }
+
+  .up-line-bar {
+    display: grid;
+    grid-template-columns: 32px repeat(var(--rolls), 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    color: #fff;
+    background: #111;
+  }
+
+  .up-troops,
+  .up-conquest {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #c79b3b;
+    border-radius: 50%;
+    font-weight: 800;
+  }
+
+  .up-troops {
+    color: #f0c75e;
+    background: #1d4a3d;
+  }
+
+  .up-conquest {
+    color: #111;
+    background: #f3eee2;
+  }
+
+  .up-roll-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+  }
+
+  .up-roll-type {
+    margin-right: 4px;
+    color: #f0c75e;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .up-rolls {
+    display: grid;
+    grid-template-columns: repeat(var(--rolls), 1fr);
+    gap: 16px;
+    padding: 10px 16px 14px 58px;
+  }
+
+  .up-roll-label {
+    display: none;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .up-skill em {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.88rem;
+  }
+
+  .up-joined {
+    margin: 8px 0 4px;
+    padding-top: 10px;
+    border-top: 3px double #b8892e;
+  }
+
+  .up-joined-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 16px 8px;
+    padding: 6px 10px;
+    color: #f0c75e;
+    background: #111;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .up-dice {
+    font-size: 1.15rem;
+  }
+
+  .up-switch {
+    display: grid;
+    gap: 4px;
+    margin-top: 10px;
+  }
+
+  .up-switch-cost {
+    font-size: 1.15rem;
+  }
+
+  .up-switch-text {
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #333;
+    border-radius: 4px;
+    line-height: 1.35;
+  }
+
+  .up-skill {
+    margin: 4px 16px 12px;
+    padding: 12px 16px;
+    background: #ecd3a8;
+    border: 2px solid #b8892e;
+    border-radius: 10px;
+  }
+
+  .up-skill strong {
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  :global(.copy) .up-skill p {
+    margin: 4px 0 0;
+    color: #1d1a14;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .up-foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 560px) {
+    .up-portrait {
+      width: 52px;
+      height: 52px;
+    }
+
+    .up-banner strong {
+      font-size: 1rem;
+    }
+
+    .up-line-bar {
+      grid-template-columns: 32px 1fr auto;
+    }
+
+    .up-line-bar .up-roll-head {
+      grid-column: 2;
+    }
+
+    .up-line-bar .up-conquest {
+      grid-row: 1;
+      grid-column: 3;
+    }
+
+    .up-rolls {
+      grid-template-columns: 1fr;
+      padding-left: 16px;
+    }
+
+    .up-roll-label {
+      display: block;
+    }
+  }
+</style>
