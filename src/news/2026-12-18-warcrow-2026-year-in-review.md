@@ -1,6 +1,6 @@
 ---
 title: "Warcrow in 2026: every miniature release, month by month"
-excerpt: "From the Clouded in January to the Beasteed Riders in December: 37 releases, the arrival of Mounthaven and the Red Caps, and a full year of new miniatures."
+excerpt: "From the Clouded in January to the Beasteed Riders in December: 38 releases, the arrival of Mounthaven and the Red Caps, and a full year of new miniatures."
 category: "Miniatures"
 date: "2026-12-18"
 readingTime: "6 min"
@@ -8,7 +8,7 @@ image: "/images/warcrow-2026-year-in-review.svg"
 featured: true
 ---
 
-2026 was the year Warcrow grew. Corvus Belli brought out 37 releases over twelve months. Two whole new armies reached the table: the **Mounthaven** dwarves in April and the **Red Caps** in November. Every established faction also got new characters, support pieces or heavy hitters.
+2026 was the year Warcrow grew. Corvus Belli brought out 38 releases over twelve months. Two whole new armies reached the table: the **Mounthaven** dwarves in April and the **Red Caps** in November. Every established faction also got new characters, support pieces or heavy hitters.
 
 Here is every miniature release of the year, month by month.
 
@@ -51,7 +51,7 @@ Mounthaven arrived. The dwarves marched onto the table with their Action Pack an
 <div class="release-grid">
 <figure><img src="/images/warcrow-2026/action-pack-mounthaven.webp" alt="Mounthaven Action Pack miniature" loading="lazy" /><figcaption><strong>Mounthaven Action Pack</strong><span>Mounthaven</span></figcaption></figure>
 <figure><img src="/images/warcrow-2026/hearthguards.webp" alt="Hearthguards miniature" loading="lazy" /><figcaption><strong>Hearthguards</strong><span>Mounthaven</span></figcaption></figure>
-<figure class="release-text"><figcaption><strong>War Augur</strong><span>Pre-order exclusive</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/war-augur.webp" alt="War Augur miniature" loading="lazy" /><figcaption><strong>War Augur</strong><span>Mounthaven · Pre-order exclusive</span></figcaption></figure>
 </div>
 
 ## May
@@ -95,10 +95,11 @@ The Northern Tribes returned to the release schedule, and Mounthaven filled out 
 
 ## September
 
-One release, and a mounted Feudom hero.
+A mounted Feudom hero, plus Privateer Starvingson, the Merchant Alliance mercenary that came with the new WTS Season 2 tournament season.
 
 <div class="release-grid">
 <figure><img src="/images/warcrow-2026/roland-loussier-whitetrail.webp" alt="Roland Loussier and Whitetrail miniature" loading="lazy" /><figcaption><strong>Roland Loussier and Whitetrail</strong><span>Feudom</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/privateer-starvingson.webp" alt="Privateer Starvingson miniature" loading="lazy" /><figcaption><strong>Privateer Starvingson</strong><span>Mercenary · WTS Season 2</span></figcaption></figure>
 </div>
 
 ## October
@@ -119,8 +120,8 @@ The Red Caps arrived as a whole new army. The Action Pack includes Nuada, Plaf, 
 <div class="release-grid">
 <figure><img src="/images/warcrow-2026/action-pack-red-caps.webp" alt="Red Caps Action Pack miniature" loading="lazy" /><figcaption><strong>Red Caps Action Pack</strong><span>Red Caps</span></figcaption></figure>
 <figure><img src="/images/warcrow-2026/bugbowls.webp" alt="Bugbowls miniature" loading="lazy" /><figcaption><strong>Bugbowls</strong><span>Red Caps</span></figcaption></figure>
-<figure class="release-text"><figcaption><strong>Anayram</strong><span>Pre-order exclusive</span></figcaption></figure>
-<figure class="release-text"><figcaption><strong>Sandor Akos</strong><span>25th anniversary set</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/anayram.png" alt="Anayram miniature" loading="lazy" /><figcaption><strong>Anayram</strong><span>Red Caps · Pre-order exclusive</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/sandor-akos.png" alt="Sandor Akos miniature" loading="lazy" /><figcaption><strong>Sandor Akos</strong><span>Mercenary · 25th anniversary set</span></figcaption></figure>
 </div>
 
 ## December
