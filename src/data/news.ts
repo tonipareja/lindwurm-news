@@ -18,12 +18,12 @@ type NewsModule = {
   Content: unknown;
 };
 
-const rawNews = import.meta.glob("../news/*.md", { eager: true });
+const rawNews = import.meta.glob("../news/*.{md,mdx}", { eager: true });
 
 export const newsEntries = Object.entries(rawNews)
   .map(([path, module]) => {
     const { frontmatter, Content } = module as NewsModule;
-    const slug = path.split("/").pop()?.replace(".md", "") ?? "";
+    const slug = path.split("/").pop()?.replace(/\.mdx?$/, "") ?? "";
 
     return {
       slug,
