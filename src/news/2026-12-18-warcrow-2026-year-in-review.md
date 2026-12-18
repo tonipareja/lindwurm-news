@@ -120,8 +120,8 @@ The Red Caps arrived as a whole new army. The Action Pack includes Nuada, Plaf, 
 <div class="release-grid">
 <figure><img src="/images/warcrow-2026/action-pack-red-caps.webp" alt="Red Caps Action Pack miniature" loading="lazy" /><figcaption><strong>Red Caps Action Pack</strong><span>Red Caps</span></figcaption></figure>
 <figure><img src="/images/warcrow-2026/bugbowls.webp" alt="Bugbowls miniature" loading="lazy" /><figcaption><strong>Bugbowls</strong><span>Red Caps</span></figcaption></figure>
-<figure><img src="/images/warcrow-2026/anayram.png" alt="Anayram miniature" loading="lazy" /><figcaption><strong>Anayram</strong><span>Red Caps · Pre-order exclusive</span></figcaption></figure>
-<figure><img src="/images/warcrow-2026/sandor-akos.png" alt="Sandor Akos miniature" loading="lazy" /><figcaption><strong>Sandor Akos</strong><span>Mercenary · 25th anniversary set</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/anayram.webp" alt="Anayram miniature" loading="lazy" /><figcaption><strong>Anayram</strong><span>Red Caps · Pre-order exclusive</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/sandor-akos.webp" alt="Sandor Akos miniature" loading="lazy" /><figcaption><strong>Sandor Akos</strong><span>Mercenary · 25th anniversary set</span></figcaption></figure>
 </div>
 
 ## December

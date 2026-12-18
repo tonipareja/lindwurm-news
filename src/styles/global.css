@@ -288,7 +288,8 @@ h2 {
   letter-spacing: 0.04em;
 }
 
-.meta span + span::before {
+.meta span + span::before,
+.meta span + time::before {
   content: "/";
   margin-right: 10px;
   color: var(--gold);
