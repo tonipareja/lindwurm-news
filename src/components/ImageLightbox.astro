@@ -15,7 +15,8 @@
 </dialog>
 
 <script>
-  const SELECTOR = ".article-page article > img, .copy img";
+  // Article pages and the home feed, which shows every post in full.
+  const SELECTOR = ".article-page article > img, .open-post > img, .copy img";
 
   const dialog = document.querySelector<HTMLDialogElement>("dialog.lightbox");
   const images = Array.from(document.querySelectorAll<HTMLImageElement>(SELECTOR));
@@ -27,6 +28,8 @@
     const prev = dialog.querySelector<HTMLButtonElement>(".lightbox-prev")!;
     const next = dialog.querySelector<HTMLButtonElement>(".lightbox-next")!;
     const close = dialog.querySelector<HTMLButtonElement>(".lightbox-close")!;
+    // Arrows and swipes move between the images of the same post only.
+    let group: HTMLImageElement[] = images;
     let current = 0;
 
     const captionFor = (img: HTMLImageElement) => {
@@ -37,37 +40,37 @@
     };
 
     const show = (index: number) => {
-      current = (index + images.length) % images.length;
-      const img = images[current];
+      current = (index + group.length) % group.length;
+      const img = group[current];
       view.src = img.currentSrc || img.src;
       view.alt = img.alt;
       const text = captionFor(img);
       caption.textContent = text;
       caption.hidden = !text;
-      count.textContent = images.length > 1 ? `${current + 1} / ${images.length}` : "";
+      count.textContent = group.length > 1 ? `${current + 1} / ${group.length}` : "";
     };
 
-    const open = (index: number) => {
-      show(index);
+    const open = (img: HTMLImageElement) => {
+      const article = img.closest("article");
+      group = article ? images.filter((other) => article.contains(other)) : images;
+      const multiple = group.length > 1;
+      prev.hidden = !multiple;
+      next.hidden = !multiple;
+      show(group.indexOf(img));
       dialog.showModal();
       close.focus();
     };
 
-    if (images.length < 2) {
-      prev.hidden = true;
-      next.hidden = true;
-    }
-
-    images.forEach((img, index) => {
+    images.forEach((img) => {
       img.classList.add("lightbox-trigger");
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       img.setAttribute("aria-haspopup", "dialog");
-      img.addEventListener("click", () => open(index));
+      img.addEventListener("click", () => open(img));
       img.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          open(index);
+          open(img);
         }
       });
     });
@@ -83,7 +86,7 @@
     });
 
     dialog.addEventListener("keydown", (event) => {
-      if (images.length < 2) return;
+      if (group.length < 2) return;
       if (event.key === "ArrowLeft") show(current - 1);
       if (event.key === "ArrowRight") show(current + 1);
     });
@@ -96,7 +99,7 @@
       startY = event.touches[0].clientY;
     }, { passive: true });
     dialog.addEventListener("touchend", (event) => {
-      if (images.length < 2) return;
+      if (group.length < 2) return;
       const dx = event.changedTouches[0].clientX - startX;
       const dy = event.changedTouches[0].clientY - startY;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
@@ -104,7 +107,7 @@
 
     dialog.addEventListener("close", () => {
       view.removeAttribute("src");
-      images[current].focus({ preventScroll: true });
+      group[current].focus({ preventScroll: true });
     });
   }
 </script>
