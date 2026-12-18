@@ -4,7 +4,12 @@ import SiteMeta from "../../components/SiteMeta.astro";
 import { news } from "../../data/news";
 import "../../styles/global.css";
 
-const serializedNews = JSON.stringify(news);
+const pageSize = 4;
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  day: "2-digit",
+  month: "short",
+  year: "2-digit",
+});
 ---
 
 <!doctype html>
@@ -29,80 +34,62 @@ const serializedNews = JSON.stringify(news);
         </div>
       </section>
 
-      <section class="news-grid" id="news-grid" aria-live="polite"></section>
+      <section class="news-grid" id="news-grid" aria-live="polite" data-page-size={pageSize}>
+        {
+          news.map((item) => (
+            <article class="news-card">
+              <a class="card-link" href={`/news/${item.slug}/`}>
+                <span class="image-link">
+                  <img src={item.image} alt="" loading="lazy" />
+                </span>
+                <div class="card-body">
+                  <span class="category">{item.category}</span>
+                  <h3>{item.title}</h3>
+                  <span class="excerpt">{item.excerpt}</span>
+                  <span class="meta">
+                    <span>{item.readingTime}</span>
+                    <time datetime={item.date}>{dateFormatter.format(new Date(item.date))}</time>
+                  </span>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </section>
       <div class="sentinel" id="sentinel" aria-hidden="true"></div>
     </main>
 
-    <template id="article-template">
-      <article class="news-card">
-        <a class="card-link" href="">
-          <span class="image-link">
-            <img src="" alt="" loading="lazy" />
-          </span>
-          <div class="card-body">
-            <span class="category"></span>
-            <h3></h3>
-            <span class="excerpt"></span>
-            <span class="meta">
-              <span></span>
-              <span></span>
-            </span>
-          </div>
-        </a>
-      </article>
-    </template>
+    <script>
+      // Every card is in the HTML so search engines can follow the links.
+      // With JavaScript on, cards are revealed a few at a time while scrolling.
+      const grid = document.querySelector<HTMLElement>("#news-grid");
+      const sentinel = document.querySelector<HTMLElement>("#sentinel");
 
-    <script define:vars={{ serializedNews }}>
-      const allNews = JSON.parse(serializedNews);
-      const grid = document.querySelector("#news-grid");
-      const template = document.querySelector("#article-template");
-      const sentinel = document.querySelector("#sentinel");
-      const dateFormatter = new Intl.DateTimeFormat("en", {
-        day: "2-digit",
-        month: "short",
-        year: "2-digit",
-      });
+      if (grid && sentinel) {
+        const cards = Array.from(grid.querySelectorAll<HTMLElement>(".news-card"));
+        const pageSize = Number(grid.dataset.pageSize) || 4;
+        let visibleCount = 0;
 
-      let visibleCount = 0;
-      const pageSize = 4;
+        cards.forEach((card) => (card.hidden = true));
 
-      function buildCard(item) {
-        const card = template.content.firstElementChild.cloneNode(true);
-        const articleUrl = `/news/${item.slug}/`;
-        const link = card.querySelector("a");
-        const image = card.querySelector("img");
-        const category = card.querySelector(".category");
-        const title = card.querySelector("h3");
-        const excerpt = card.querySelector(".excerpt");
-        const meta = card.querySelectorAll(".meta span");
+        const renderMore = () => {
+          cards.slice(visibleCount, visibleCount + pageSize).forEach((card) => (card.hidden = false));
+          visibleCount = Math.min(visibleCount + pageSize, cards.length);
+          sentinel.hidden = visibleCount >= cards.length;
+        };
 
-        link.href = articleUrl;
-        category.textContent = item.category;
-        title.textContent = item.title;
-        image.src = item.image;
-        image.alt = "";
-        excerpt.textContent = item.excerpt;
-        meta[0].textContent = item.readingTime;
-        meta[1].textContent = dateFormatter.format(new Date(item.date));
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting) && !sentinel.hidden) {
+              renderMore();
+            }
+          },
+          { rootMargin: "480px" },
+        );
 
-        return card;
+        renderMore();
+        observer.observe(sentinel);
       }
-
-      function renderMore() {
-        const nextItems = allNews.slice(visibleCount, visibleCount + pageSize);
-        nextItems.forEach((item) => grid.appendChild(buildCard(item)));
-        visibleCount += nextItems.length;
-        sentinel.hidden = visibleCount >= allNews.length;
-      }
-
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && !sentinel.hidden) {
-          renderMore();
-        }
-      }, { rootMargin: "480px" });
-
-      renderMore();
-      observer.observe(sentinel);
     </script>
   </body>
 </html>

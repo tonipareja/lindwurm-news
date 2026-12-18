@@ -18,6 +18,26 @@ const displayDate = new Intl.DateTimeFormat("en", {
   month: "long",
   year: "numeric",
 });
+
+const site = Astro.site ?? new URL("https://lindwurm-news.vercel.app");
+const articleUrl = new URL(`/news/${entry.slug}/`, site).href;
+const imageName = entry.image.split("/").pop()?.replace(/\.[^.]+$/, "");
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: entry.title,
+  description: entry.excerpt,
+  articleSection: entry.category,
+  datePublished: entry.date,
+  dateModified: entry.date,
+  inLanguage: "en",
+  url: articleUrl,
+  mainEntityOfPage: articleUrl,
+  image: [new URL(`/og/${imageName}.png`, site).href],
+  author: { "@type": "Organization", name: "Lindwurm Herald", url: site.href },
+  publisher: { "@type": "Organization", name: "Lindwurm Herald", url: site.href },
+  about: { "@type": "Thing", name: "Warcrow" },
+};
 ---
 
 <!doctype html>
@@ -28,6 +48,8 @@ const displayDate = new Intl.DateTimeFormat("en", {
       description={entry.excerpt}
       image={entry.image}
       type="article"
+      publishedTime={entry.date}
+      jsonLd={articleJsonLd}
     />
   </head>
   <body>

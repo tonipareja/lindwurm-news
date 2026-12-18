@@ -36,7 +36,7 @@ const displayDate = new Intl.DateTimeFormat("en", {
             <article class:list={["open-post", index === 0 && "latest-post"]} id={entry.slug}>
               <header>
                 <span class="category">{entry.category}</span>
-                <h2>{entry.title}</h2>
+                <h2><a href={`/news/${entry.slug}/`}>{entry.title}</a></h2>
                 <p>{entry.excerpt}</p>
                 <div class="meta">
                   <span>{entry.readingTime}</span>
@@ -46,6 +46,7 @@ const displayDate = new Intl.DateTimeFormat("en", {
               <img src={entry.image} alt="" loading={index === 0 ? "eager" : "lazy"} />
               <div class="copy">
                 <Content />
+                <p><a class="text-link" href={`/news/${entry.slug}/`}>Open this article on its own page</a></p>
               </div>
             </article>
             );

@@ -671,3 +671,11 @@ h3 a:hover,
     height: 200px;
   }
 }
+
+.news-card[hidden] {
+  display: none;
+}
+
+.open-post h2 a:hover {
+  color: var(--gold);
+}
