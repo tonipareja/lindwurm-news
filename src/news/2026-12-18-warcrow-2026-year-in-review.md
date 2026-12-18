@@ -1,48 +1,140 @@
 ---
-title: "Warcrow in 2026: a year of new armies"
-excerpt: "Mounthaven's dwarves, the Red Caps, and a steady stream of characters and units: a look back at everything Warcrow brought to the table this year."
+title: "Warcrow in 2026: every miniature release, month by month"
+excerpt: "From the Clouded in January to the Beasteed Riders in December: 37 releases, the arrival of Mounthaven and the Red Caps, and a full year of new miniatures."
 category: "Miniatures"
 date: "2026-12-18"
-readingTime: "5 min"
-image: "/images/warcrow-campaign-map.svg"
+readingTime: "6 min"
+image: "/images/warcrow-2026-year-in-review.svg"
 featured: true
 ---
 
-2026 was the year Warcrow grew. Two whole new armies reached the table, and the established factions got characters, support pieces and heavy hitters. Here is the year, season by season.
+2026 was the year Warcrow grew. Corvus Belli brought out 37 releases over twelve months. Two whole new armies reached the table: the **Mounthaven** dwarves in April and the **Red Caps** in November. Every established faction also got new characters, support pieces or heavy hitters.
 
-## Winter: the frontier gets reinforcements
+Here is every miniature release of the year, month by month.
 
-The year opened with a mixed wave. **The Clouded**, an ambush unit built around speed and surprise, joined **Feudom Guisarmiers** and **The Intact** for the Scions of Yaldabaoth. Corvus Belli previewed all three in January, with a release date of 29 January.
+## January
 
-It was a quiet start compared with what came next. It still gave Feudom and Scions players new options for their battle lines.
+The year opened with new blood for three armies.
 
-## Spring: Mounthaven marches down the mountain
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/clouded.webp" alt="Clouded miniature" loading="lazy" /><figcaption><strong>Clouded</strong><span>Sÿenann</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/feudom-guisarmiers.webp" alt="Feudom Guisarmiers miniature" loading="lazy" /><figcaption><strong>Feudom Guisarmiers</strong><span>Feudom</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/intact.webp" alt="Intact miniature" loading="lazy" /><figcaption><strong>Intact</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+</div>
 
-The big news of the year came in February. Corvus Belli revealed the **Mounthaven Dwarves** as a full new faction and made them its headline release for Adepticon. Olga, Princess of Mounthaven, leads them, with an Orichalcum Smith and a dwarven militia behind her. The launch came with an Action Pack and a narrative campaign, *The Last of the Wilds*. Pre-orders opened in early March.
+## February
 
-The rest of the range kept moving too. The 27 March wave brought:
+Feudom got its ranged line, and the Scions and Sÿenann each got a new threat.
 
-- **Syenann:** the Moss Hermit
-- **Scions of Yaldabaoth:** Gitmalu, the Perfect One, plus the Namaoin and Aodharu supports
-- **Feudom:** the Royal Falconer and Armelle supports, and a new Instructor
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/feudom-archers.webp" alt="Feudom Archers miniature" loading="lazy" /><figcaption><strong>Feudom Archers</strong><span>Feudom</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/marked.webp" alt="Marked miniature" loading="lazy" /><figcaption><strong>Marked</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/eachann-great-centaurelf.webp" alt="Eachann, the Great Centaurelf miniature" loading="lazy" /><figcaption><strong>Eachann, the Great Centaurelf</strong><span>Sÿenann</span></figcaption></figure>
+</div>
 
-## Summer: characters and heavy cavalry
+## March
 
-In May, Corvus Belli announced four new characters for three armies:
+The busiest month for support pieces: characters and specialists to round out existing lists.
 
-- **Pierre Besson, Grand Magister**, for Feudom
-- **Kipleacht**, a monster for the Scions
-- **Walljan, The Last of The First**, for Mounthaven
-- **The Anvil and the Mounthaven Veteran**, a pair of officers, also for Mounthaven
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/moss-hermit.webp" alt="Moss Hermit miniature" loading="lazy" /><figcaption><strong>Moss Hermit</strong><span>Sÿenann</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/gitmalu-perfect-one.webp" alt="Gitmalu, the Perfect One miniature" loading="lazy" /><figcaption><strong>Gitmalu, the Perfect One</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/yaldabaoth-supports.webp" alt="Yaldabaoth Supports miniature" loading="lazy" /><figcaption><strong>Yaldabaoth Supports</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/feudom-supports.webp" alt="Feudom Supports miniature" loading="lazy" /><figcaption><strong>Feudom Supports</strong><span>Feudom</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/instructor.webp" alt="Instructor miniature" loading="lazy" /><figcaption><strong>Instructor</strong><span>Feudom</span></figcaption></figure>
+</div>
 
-The summer wave landed on 31 July. **Feudom Knights** gave the kingdom the armoured charge its players had been waiting for. Mounthaven added the **Unrelenting**, and the Hegemony got a **Gunnery Corporal & Engineer** team.
+## April
 
-## Autumn: the Red Caps arrive
+Mounthaven arrived. The dwarves marched onto the table with their Action Pack and the Hearthguards.
 
-The year closed with a second new army, and a stranger one. The **Red Caps** are underworld imps led by **General Nuada**. They brought Bugbowls, Choppers and Flamecobs, and the characters Anayram, Plaf the Enraptured and Rag the Greedy. The army launched on 22 October with a 12-miniature Action Pack and a Bugbowl box. Every model also has rules for the *Warcrow Adventures* board game.
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/action-pack-mounthaven.webp" alt="Mounthaven Action Pack miniature" loading="lazy" /><figcaption><strong>Mounthaven Action Pack</strong><span>Mounthaven</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/hearthguards.webp" alt="Hearthguards miniature" loading="lazy" /><figcaption><strong>Hearthguards</strong><span>Mounthaven</span></figcaption></figure>
+<figure class="release-text"><figcaption><strong>War Augur</strong><span>Pre-order exclusive</span></figcaption></figure>
+</div>
 
-## Looking ahead
+## May
 
-Two new factions in one year changed the shape of Warcrow. Mounthaven gives players a tough, disciplined army. The Red Caps bring chaos and numbers. Plenty of tables will be learning both in 2027, and Lindwurm will keep covering whatever comes next.
+A single release, and a big one for the Scions.
 
-*Release dates are taken from Corvus Belli's announcements and retailer listings, and can vary by region.*
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/harvesters.webp" alt="Harvester Riders miniature" loading="lazy" /><figcaption><strong>Harvester Riders</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+</div>
+
+## June
+
+A month of characters for Feudom, the Scions and Mounthaven.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/pierre-besson-grand-magister.webp" alt="Pierre Besson, Grand Magister miniature" loading="lazy" /><figcaption><strong>Pierre Besson, Grand Magister</strong><span>Feudom</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/kipleacht.webp" alt="Kipleacht miniature" loading="lazy" /><figcaption><strong>Kipleacht</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/mounthaven-officers.webp" alt="Anvil & Mounthaven Veteran miniature" loading="lazy" /><figcaption><strong>Anvil & Mounthaven Veteran</strong><span>Mounthaven</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/waljan-last-first.webp" alt="Waljan, the Last of the First miniature" loading="lazy" /><figcaption><strong>Waljan, the Last of the First</strong><span>Mounthaven</span></figcaption></figure>
+</div>
+
+## July
+
+Heavy hitters: Feudom's armoured charge, Hegemony artillery support and the Mounthaven Unrelenting.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/gunnery-corporal-and-engineer.webp" alt="Gunnery Corporal & Engineer miniature" loading="lazy" /><figcaption><strong>Gunnery Corporal & Engineer</strong><span>Hegemony</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/feudom-knights.webp" alt="Feudom Knights miniature" loading="lazy" /><figcaption><strong>Feudom Knights</strong><span>Feudom</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/unrelenting.webp" alt="Unrelenting miniature" loading="lazy" /><figcaption><strong>Unrelenting</strong><span>Mounthaven</span></figcaption></figure>
+</div>
+
+## August
+
+The Northern Tribes returned to the release schedule, and Mounthaven filled out its ranks.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/wrathmane.webp" alt="Wrathmane miniature" loading="lazy" /><figcaption><strong>Wrathmane</strong><span>Northern Tribes</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/mornmab.webp" alt="Mórnmab miniature" loading="lazy" /><figcaption><strong>Mórnmab</strong><span>Scions of Yaldabaoth</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/mounthaven-militia.webp" alt="Mounthaven Militia miniature" loading="lazy" /><figcaption><strong>Mounthaven Militia</strong><span>Mounthaven</span></figcaption></figure>
+</div>
+
+## September
+
+One release, and a mounted Feudom hero.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/roland-loussier-whitetrail.webp" alt="Roland Loussier and Whitetrail miniature" loading="lazy" /><figcaption><strong>Roland Loussier and Whitetrail</strong><span>Feudom</span></figcaption></figure>
+</div>
+
+## October
+
+Mounthaven's big autumn wave, plus a new Sÿenann character.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/sylvia-waurda.webp" alt="Sylvia Waurda miniature" loading="lazy" /><figcaption><strong>Sylvia Waurda</strong><span>Mounthaven</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/mounthaven-supports.webp" alt="Mounthaven Supports miniature" loading="lazy" /><figcaption><strong>Mounthaven Supports</strong><span>Mounthaven</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/mounthaven-warriors.webp" alt="Mounthaven Warriors miniature" loading="lazy" /><figcaption><strong>Mounthaven Warriors</strong><span>Mounthaven</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/alula.webp" alt="Alula miniature" loading="lazy" /><figcaption><strong>Alula</strong><span>Sÿenann</span></figcaption></figure>
+</div>
+
+## November
+
+The Red Caps arrived as a whole new army. The Action Pack includes Nuada, Plaf, Rac, Plum, 4 Flamecobs and 4 Choppers.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/action-pack-red-caps.webp" alt="Red Caps Action Pack miniature" loading="lazy" /><figcaption><strong>Red Caps Action Pack</strong><span>Red Caps</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/bugbowls.webp" alt="Bugbowls miniature" loading="lazy" /><figcaption><strong>Bugbowls</strong><span>Red Caps</span></figcaption></figure>
+<figure class="release-text"><figcaption><strong>Anayram</strong><span>Pre-order exclusive</span></figcaption></figure>
+<figure class="release-text"><figcaption><strong>Sandor Akos</strong><span>25th anniversary set</span></figcaption></figure>
+</div>
+
+## December
+
+The year closed with Mounthaven cavalry and two new Northern Tribes pieces.
+
+<div class="release-grid">
+<figure><img src="/images/warcrow-2026/beasteed-riders.webp" alt="Beasteed Riders miniature" loading="lazy" /><figcaption><strong>Beasteed Riders</strong><span>Mounthaven</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/hersir-and-tattooist.webp" alt="Hersir & Tattooist miniature" loading="lazy" /><figcaption><strong>Hersir & Tattooist</strong><span>Northern Tribes</span></figcaption></figure>
+<figure><img src="/images/warcrow-2026/contender.webp" alt="Contender miniature" loading="lazy" /><figcaption><strong>Contender</strong><span>Northern Tribes</span></figcaption></figure>
+</div>
+
+## The year in numbers
+
+Mounthaven was the clear star of 2026. It went from an announcement to one of the deepest ranges in the game in a single year. Feudom and the Scions of Yaldabaoth kept a steady pace, and the Red Caps arrived at the very end to shake things up before 2027.
+
+*Miniature photos © Corvus Belli. Release months can vary by region and store.*
