@@ -17,4 +17,4 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://lindwurm-news.vercel.app/sitemap-index.xml
+Sitemap: https://lindwurmherald.com/sitemap-index.xml

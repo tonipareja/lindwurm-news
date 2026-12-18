@@ -19,7 +19,7 @@ const displayDate = new Intl.DateTimeFormat("en", {
   year: "numeric",
 });
 
-const site = Astro.site ?? new URL("https://lindwurm-news.vercel.app");
+const site = Astro.site ?? new URL("https://lindwurmherald.com");
 const articleUrl = new URL(`/news/${entry.slug}/`, site).href;
 const imageName = entry.image.split("/").pop()?.replace(/\.[^.]+$/, "");
 const articleJsonLd = {

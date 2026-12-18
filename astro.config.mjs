@@ -3,7 +3,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://lindwurm-news.vercel.app",
+  site: "https://lindwurmherald.com",
   trailingSlash: "always",
   integrations: [mdx(), sitemap()],
 });
