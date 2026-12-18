@@ -8,8 +8,6 @@ image: "/images/warcrow-2026/hersir-and-tattooist.webp"
 coverAlt: "The Northern Tribes Hersir and Tattooist miniatures"
 ---
 
-import UnitProfile from "../components/UnitProfile.astro";
-
 Corvus Belli's December hotfix for Warcrow Army looks small: one new profile for Mounthaven, a few new pictures and one change for the Northern Tribes. That one change is the story. The **Tattooist** moves to version 4.0 and **loses two of its skills**: *Hallucinogenic Mushrooms* and *Breathe the Spirit of the Totem*.
 
 ## What the hotfix changed
@@ -22,60 +20,7 @@ This is not the first time the Tattooist has been touched. In April, rules updat
 
 ## The Tattooist after the hotfix
 
-<UnitProfile
-  profile={{
-    name: "Tattooist",
-    faction: "Northern Tribes",
-    cost: 15,
-    image: "/images/warcrow-2026/hersir-and-tattooist.webp",
-    mov: "4-3 (10)",
-    w: 2,
-    wp: ["yellow", "yellow"],
-    mor: 1,
-    avb: 1,
-    keywords: ["Character", "Varank"],
-    abilities: ["Join (Infantry, Varank)", "Scout"],
-    lines: [
-      {
-        conquest: 0,
-        rolls: [
-          {
-            kind: "ranged",
-            range: 12,
-            dice: ["red", "yellow", "yellow"],
-            switches: [{ cost: ["special", "special"], text: "Your target receives the slowed state" }],
-          },
-          { kind: "melee", dice: ["orange", "orange"] },
-          { kind: "defence", dice: ["green"] },
-        ],
-      },
-    ],
-    skills: [
-      {
-        name: "Herbs and Ointments",
-        timing: "Target: all allied units within 12 strides",
-        text: "Remove the states of your choice from the targets and heal them 1{wound}.\nRoll your WP: Heal 1{wound} to each target for each {special} rolled.",
-      },
-    ],
-    joined: {
-      mor: "+1",
-      conquest: "+0",
-      skills: [
-        {
-          name: "Healing Tattoos",
-          timing: "Once per activation. When you are about to suffer damage",
-          text: "You may roll your WP and ignore 1{wound} if you succeed.",
-        },
-        {
-          name: "Whale Needle",
-          text: "You are immune to the disarmed, slowed and vulnerable states.",
-        },
-      ],
-    },
-    size: 1,
-    version: "4.0",
-  }}
-/>
+<figure class="profile-card"><img src="/images/profiles/tattooist-profile.webp" alt="Tattooist profile card, Northern Tribes, 15 points. MOV 4-3 (10), W 2, WP two yellow dice, MOR 1, AVB 1. Character, Varank. Join (Infantry, Varank), Scout. Ranged 12: red, yellow and yellow dice; switch, two specials: your target receives the slowed state. Melee two orange dice. Defence one green die. Conquest 0. Skill Herbs and Ointments, target all allied units within 12 strides: remove the states of your choice from the targets and heal them 1 wound. Roll your WP: heal 1 wound to each target for each special rolled. When joined: MOR +1, conquest +0. Healing Tattoos, once per activation when you are about to suffer damage: you may roll your WP and ignore 1 wound if you succeed. Whale Needle: you are immune to the disarmed, slowed and vulnerable states. Unit size 1. Version 4.0." width="1120" loading="lazy" /><figcaption>Tattooist profile in Warcrow Army, as shown on CorvuSphere.</figcaption></figure>
 
 ## What is left
 
@@ -91,4 +36,4 @@ With two skills gone, the Tattooist does fewer things, but the things it still d
 
 At 15 points, our first read is that it stays an easy pick for Varank infantry, just with less to think about. We will see in the coming weeks whether players agree, or whether those points move to another support character.
 
-*Sources: [Warcrow Army hotfix, December 2026](https://warcrow.com/en/news/warcrow-hotfix-december26) and [Rules update 1.6](https://warcrow.com/en/news/rules-update-1-6), Warcrow official blog; Tattooist profile v4.0 in Warcrow Army / [CorvuSphere](https://sphere.corvusbelli.com/army/warcrow/northern-tribes). Card recreated by Lindwurm Herald. Miniature photo © Corvus Belli.*
+*Sources: [Warcrow Army hotfix, December 2026](https://warcrow.com/en/news/warcrow-hotfix-december26) and [Rules update 1.6](https://warcrow.com/en/news/rules-update-1-6), Warcrow official blog; Tattooist profile v4.0 in Warcrow Army / [CorvuSphere](https://sphere.corvusbelli.com/army/warcrow/northern-tribes). Profile card © Corvus Belli. Miniature photo © Corvus Belli.*

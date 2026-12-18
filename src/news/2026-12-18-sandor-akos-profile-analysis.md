@@ -8,56 +8,9 @@ image: "/images/warcrow-2026/sandor-akos.webp"
 coverAlt: "The Sándor Ákos mercenary miniature riding his stag Mohay"
 ---
 
-import UnitProfile from "../components/UnitProfile.astro";
-
 **Sándor Ákos, the Crow** arrived in November as the limited miniature for Corvus Belli's 25th anniversary. He is also a fully playable mercenary, and his profile is already in Warcrow Army. Here is the card, and what we think he does on the table.
 
-<UnitProfile
-  profile={{
-    name: "Sándor Ákos, the Crow",
-    faction: "Mercenary",
-    cost: 25,
-    image: "/images/warcrow-2026/sandor-akos.webp",
-    mov: "3-2 (12)",
-    w: 4,
-    wp: ["orange", "orange"],
-    mor: 2,
-    avb: 1,
-    keywords: ["Cavalry", "Character", "Mercenary"],
-    abilities: ["Fearless"],
-    lines: [
-      {
-        conquest: 1,
-        rolls: [
-          {
-            kind: "melee",
-            dice: ["red", "orange", "yellow"],
-            switches: [{ cost: ["special"], text: "Cancel 1 symbol from your target" }],
-          },
-          {
-            kind: "defence",
-            dice: ["green", "blue", "black"],
-            switches: [{ cost: ["special", "special"], text: "Cancel 1 symbol from your attacker" }],
-          },
-        ],
-      },
-    ],
-    skills: [
-      {
-        name: "The Crow",
-        timing: "Once per game. At the beginning of any activation. Duration: 4 turns",
-        text: "You gain all these bonuses:\n- Your MOV is 4-4 (14).\n- Add {red}{orange} to your attack rolls.\n- Add {green}{blue} to your defense rolls.\n- Add 1 to your conquest value.",
-      },
-      {
-        name: "Mohay, descendant of Manannán",
-        timing: "When you perform the Move action",
-        text: "You may move through enemy and neutral units.\nYou gain Preferred Terrain (Rugged | Impassable).\nYou must finish the action in a valid position.",
-      },
-    ],
-    size: 1,
-    version: "1.0",
-  }}
-/>
+<figure class="profile-card"><img src="/images/profiles/sandor-akos-profile.webp" alt="Sándor Ákos, the Crow profile card, mercenary, 25 points. MOV 3-2 (12), W 4, WP two orange dice, MOR 2, AVB 1. Cavalry, Character, Mercenary. Fearless. Melee red, orange and yellow dice; switch, one special: cancel 1 symbol from your target. Defence green, blue and black dice; switch, two specials: cancel 1 symbol from your attacker. Conquest 1. Skill The Crow, once per game at the beginning of any activation, duration 4 turns: your MOV is 4-4 (14), add red and orange dice to your attack rolls, add green and blue dice to your defense rolls, add 1 to your conquest value. Skill Mohay, descendant of Manannán, when you perform the Move action: you may move through enemy and neutral units, you gain Preferred Terrain (Rugged, Impassable), you must finish the action in a valid position. Unit size 1. Version 1.0." width="1120" loading="lazy" /><figcaption>Sándor Ákos, the Crow profile in Warcrow Army, as shown on CorvuSphere.</figcaption></figure>
 
 ## Who can take him
 
@@ -90,6 +43,6 @@ That is a big swing for a 25-point model. Timing matters: used early, it lets hi
 
 Sándor looks like a specialist, not a centrepiece. He brings speed, objective play and one short window of real fighting power, and every army can use those. Expect to see him in lists that need a fast objective grabber and do not have one of their own.
 
-One note on the card: both switches currently read "Cancel 1 symbol" in Warcrow Army, without naming which symbol. We have copied them as they appear.
+One note on the card: both switches currently read "Cancel 1 symbol" in Warcrow Army, without naming which symbol. That is how they appear in the app.
 
-*Source: Sándor Ákos, the Crow profile v1.0 in Warcrow Army / [CorvuSphere](https://sphere.corvusbelli.com/army/warcrow/mounthaven). Card recreated by Lindwurm Herald. Miniature photo © Corvus Belli.*
+*Source: Sándor Ákos, the Crow profile v1.0 in Warcrow Army / [CorvuSphere](https://sphere.corvusbelli.com/army/warcrow/mounthaven). Profile card © Corvus Belli. Miniature photo © Corvus Belli.*

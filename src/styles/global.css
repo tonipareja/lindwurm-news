@@ -738,3 +738,22 @@ h3 a:hover,
   font-size: 1.15rem;
   line-height: 1.25;
 }
+
+/* Unit profile cards captured from Warcrow Army / CorvuSphere. */
+.copy .profile-card {
+  max-width: 560px;
+  margin: 8px auto;
+}
+
+.copy .profile-card img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.copy .profile-card figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
