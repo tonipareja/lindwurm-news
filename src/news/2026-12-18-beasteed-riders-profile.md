@@ -3,6 +3,7 @@ title: "Beasteed Riders: the Mounthaven cavalry profile, explained"
 excerpt: "The dwarves' new cavalry is in Warcrow Army at 35 points. Here is the full profile card: stats, dice, switches and the Secure Position skill that lets them charge in and pull their allies into the fight."
 category: "Rules"
 date: "2026-12-18"
+order: 3
 readingTime: "3 min"
 image: "/images/warcrow-2026/beasteed-riders.webp"
 coverAlt: "The Mounthaven Beasteed Riders cavalry miniatures"

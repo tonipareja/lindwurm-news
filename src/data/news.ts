@@ -11,6 +11,8 @@ export type NewsItem = {
   readingTime: string;
   image: string;
   featured?: boolean;
+  /** Optional: among posts with the same date, a higher order is listed first. */
+  order?: number;
 };
 
 type NewsModule = {
@@ -31,7 +33,10 @@ export const newsEntries = Object.entries(rawNews)
       ...frontmatter,
     };
   })
-  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  .sort(
+    (a, b) =>
+      new Date(b.date).getTime() - new Date(a.date).getTime() || (b.order ?? 0) - (a.order ?? 0),
+  );
 
 export const news = newsEntries.map(({ Content, ...item }) => item);
 
