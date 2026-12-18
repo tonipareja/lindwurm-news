@@ -3,6 +3,8 @@ title: "Sándor Ákos, the Crow: a 25-point mercenary every army can hire"
 excerpt: "The 25th anniversary mercenary is in every Warcrow army list. We break down his profile: a fast lone rider who rides through enemy units and, once per game, turns into a real threat for four turns."
 category: "Rules"
 date: "2026-12-18"
+updated: "2026-12-19"
+order: 1
 readingTime: "4 min"
 image: "/images/warcrow-2026/sandor-akos.webp"
 coverAlt: "The Sándor Ákos mercenary miniature riding his stag Mohay"
@@ -20,7 +22,7 @@ Everyone. We checked the seven army lists on CorvuSphere, and Sándor appears in
 
 Sándor is a single **Cavalry Character** with **4 wounds** and a move of **3-2 (12)**, one of the faster profiles you can hire. He is **Fearless**, so morale tricks will not push him around.
 
-On his own he is not a brawler. Three attack dice (red, orange, yellow) and three defence dice (green, blue, black) are fine for 25 points, but he will not win a long fight against a full unit. His conquest value of **1** tells you what he is for: getting to objectives and holding them.
+On his own he is not a brawler. Three attack dice (red, orange, yellow) and three defence dice (green, blue, black) are fine for 25 points, but he will not win a long fight against a full unit. His switches help him pick his fights: in attack, one special lets him **cancel any one symbol of his choice** from the target's roll, and in defence, two specials cancel any one symbol from the attacker's roll. Being able to choose the symbol, a block when he attacks or a hit when he defends, makes those switches more flexible than the usual fixed ones. His conquest value of **1** tells you what he is for: getting to objectives and holding them.
 
 ## Mohay: riding through the enemy line
 
@@ -42,7 +44,5 @@ That is a big swing for a 25-point model. Timing matters: used early, it lets hi
 ## Our take
 
 Sándor looks like a specialist, not a centrepiece. He brings speed, objective play and one short window of real fighting power, and every army can use those. Expect to see him in lists that need a fast objective grabber and do not have one of their own.
-
-One note on the card: both switches currently read "Cancel 1 symbol" in Warcrow Army, without naming which symbol. That is how they appear in the app.
 
 *Source: Sándor Ákos, the Crow profile v1.0 in Warcrow Army / [CorvuSphere](https://sphere.corvusbelli.com/army/warcrow/mounthaven). Profile card © Corvus Belli. Miniature photo © Corvus Belli.*
