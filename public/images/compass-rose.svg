@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" role="img" aria-label="Compass rose">
+  <defs>
+    <g id="minor">
+      <path d="M32 12 L29 29 L32 32 Z" fill="#a66a38"/>
+      <path d="M32 12 L35 29 L32 32 Z" fill="#6e4424"/>
+    </g>
+    <g id="major">
+      <path d="M32 2 L27 27 L32 32 Z" fill="#f0d68f"/>
+      <path d="M32 2 L37 27 L32 32 Z" fill="#b08a3e"/>
+    </g>
+  </defs>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#d5b76b" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#d5b76b" stroke-opacity="0.3" stroke-width="1"/>
+  <use href="#minor" xlink:href="#minor" transform="rotate(45 32 32)"/>
+  <use href="#minor" xlink:href="#minor" transform="rotate(135 32 32)"/>
+  <use href="#minor" xlink:href="#minor" transform="rotate(225 32 32)"/>
+  <use href="#minor" xlink:href="#minor" transform="rotate(315 32 32)"/>
+  <use href="#major" xlink:href="#major"/>
+  <use href="#major" xlink:href="#major" transform="rotate(90 32 32)"/>
+  <use href="#major" xlink:href="#major" transform="rotate(180 32 32)"/>
+  <use href="#major" xlink:href="#major" transform="rotate(270 32 32)"/>
+  <circle cx="32" cy="32" r="3.6" fill="#8d2b26" stroke="#f0d68f" stroke-width="1.2"/>
+</svg>
