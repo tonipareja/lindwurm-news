@@ -5,7 +5,7 @@ category: "Rules"
 date: "2026-12-18"
 order: 3
 readingTime: "3 min"
-image: "/images/warcrow-2026/beasteed-riders.webp"
+image: "/images/covers/beasteed-riders.webp"
 coverAlt: "The Mounthaven Beasteed Riders cavalry miniatures"
 ---
 
