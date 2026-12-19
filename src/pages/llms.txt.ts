@@ -20,6 +20,7 @@ export function GET(context: APIContext) {
     `- [News archive](${url("/news/")}): every article, newest first`,
     `- [About](${url("/about/")}): about the site`,
     `- [Contact](${url("/contact/")})`,
+    `- [Subscribe](${url("/subscribe/")}): follow the site by RSS or email`,
     `- [RSS feed](${url("/rss.xml")})`,
     "",
   ];

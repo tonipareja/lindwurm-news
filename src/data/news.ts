@@ -18,18 +18,21 @@ export type NewsItem = {
 type NewsModule = {
   frontmatter: Omit<NewsItem, "slug">;
   Content: unknown;
+  /** Rendered HTML of a Markdown post (MDX posts do not have it). */
+  compiledContent?: () => string | Promise<string>;
 };
 
 const rawNews = import.meta.glob("../news/*.{md,mdx}", { eager: true });
 
 export const newsEntries = Object.entries(rawNews)
   .map(([path, module]) => {
-    const { frontmatter, Content } = module as NewsModule;
+    const { frontmatter, Content, compiledContent } = module as NewsModule;
     const slug = path.split("/").pop()?.replace(/\.mdx?$/, "") ?? "";
 
     return {
       slug,
       Content,
+      compiledContent,
       ...frontmatter,
     };
   })
@@ -38,6 +41,6 @@ export const newsEntries = Object.entries(rawNews)
       new Date(b.date).getTime() - new Date(a.date).getTime() || (b.order ?? 0) - (a.order ?? 0),
   );
 
-export const news = newsEntries.map(({ Content, ...item }) => item);
+export const news = newsEntries.map(({ Content, compiledContent, ...item }) => item);
 
 export const categories = ["All", "Miniatures", "Rules", "Lore", "Painting", "Events"];

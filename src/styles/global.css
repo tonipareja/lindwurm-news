@@ -926,3 +926,167 @@ html:has(.lightbox[open]) {
     transform: none;
   }
 }
+
+.site-footer {
+  margin-top: 72px;
+  padding: 40px clamp(18px, 5vw, 72px) 32px;
+  background: rgba(8, 12, 13, 0.72);
+  border-top: 1px solid var(--line);
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.follow h2 {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.follow p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.follow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-form input {
+  min-width: 0;
+  width: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.newsletter-form button,
+.rss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.newsletter-form button {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+.rss-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.rss-link svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.rss-link:hover,
+.newsletter-form button:hover {
+  filter: brightness(1.12);
+}
+
+.footer-note {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer-note a:hover {
+  color: var(--gold);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .newsletter-form {
+    width: 100%;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+  }
+}
+
+.subscribe-panel h2 {
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.subscribe-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.feed-url {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feed-url code {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--deep);
+  overflow-wrap: anywhere;
+}
+
+.feed-url button {
+  padding: 10px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
