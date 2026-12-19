@@ -1437,3 +1437,7 @@ html:has(.lightbox[open]) {
 .map-unplaced p {
   font-size: 0.92rem;
 }
+
+.map-gallery-pair {
+  grid-template-columns: 1fr 1fr;
+}

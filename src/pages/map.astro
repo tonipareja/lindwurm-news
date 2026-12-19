@@ -135,13 +135,25 @@ const panels = regions.map((region) => ({
             <h3>Not yet on the map</h3>
             {
               unplaced.map((faction) => (
-                <div class="map-unplaced">
-                  <img src={faction.figure} alt={`${faction.name} pin-up art`} loading="lazy" />
-                  <div>
-                    <strong>{faction.name}</strong>
-                    <p>{faction.text}</p>
+                <>
+                  <div class="map-unplaced">
+                    <img src={faction.figure} alt={`${faction.name} pin-up art`} loading="lazy" />
+                    <div>
+                      <strong>{faction.name}</strong>
+                      <p>{faction.text}</p>
+                    </div>
                   </div>
-                </div>
+                  {faction.gallery && (
+                    <div class="map-gallery map-gallery-pair" data-lightbox-group>
+                      {faction.gallery.map((image) => (
+                        <figure>
+                          <img src={image.src} alt={image.alt} loading="lazy" />
+                          <figcaption>{image.caption}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </>
               ))
             }
           </section>

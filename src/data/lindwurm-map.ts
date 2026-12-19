@@ -136,12 +136,7 @@ export const regions: MapRegion[] = [
       "What remains of Gae Assail, the elven empire destroyed long ago, whose capital stood on this island. Half of it lies under the Fog, the reddish and deadly Mist of Lindwurm, and no nation holds it.",
     source: `${NEWS}/geography-of-lindwurm`,
     label: [1560, 560],
-    art: art("assail"),
-    gallery: [
-      place("monasteries-of-alvinenn", "The Monasteries of Alvinenn", "Speedpainting of the Monasteries of Alvinenn on Assail"),
-      place("agora-of-shadows", "Agora of Shadows (Scions of Yaldabaoth, location unknown)", "Speedpainting of the Agora of Shadows"),
-      place("forges-of-carnekk", "Forges of Carnekk (Scions of Yaldabaoth, location unknown)", "Speedpainting of the Forges of Carnekk"),
-    ],
+    art: { landscape: "/images/map/places/monasteries-of-alvinenn.webp" },
   },
   {
     id: "northern-fog",
@@ -262,13 +257,7 @@ export const places: MapPlace[] = [
 ];
 
 export const events: MapEvent[] = [
-  {
-    id: "scions-of-yaldabaoth",
-    title: "The Scions of Yaldabaoth",
-    text: "Heirs of the rightful rulers of the elven empire, hunted for more than a thousand years. Their fate is tied to the Fog, and around Hawthorn Point they are the enemy every expedition fears.",
-    region: "assail",
-    source: `${NATION}/scions-of-yaldabaoth`,
-  },
+
   {
     id: "fall-of-gae-assail",
     title: "The fall of Gae Assail",
@@ -416,7 +405,25 @@ export const relatedPosts: Record<string, string[]> = {
 };
 
 /** Factions with no known homeland on the map yet. */
-export const unplaced = [
+export const unplaced: {
+  id: string;
+  name: string;
+  text: string;
+  figure: string;
+  source: string;
+  gallery?: MapImage[];
+}[] = [
+  {
+    id: "scions-of-yaldabaoth",
+    name: "Scions of Yaldabaoth",
+    text: "Heirs of the rightful rulers of the old elven empire, hunted for more than a thousand years, who hide and wait for their chance to return. No official map shows where they are.",
+    figure: "/images/map/factions/scions-of-yaldabaoth.webp",
+    source: `${NATION}/scions-of-yaldabaoth`,
+    gallery: [
+      place("agora-of-shadows", "Agora of Shadows", "Speedpainting of the Agora of Shadows of the Scions of Yaldabaoth"),
+      place("forges-of-carnekk", "Forges of Carnekk", "Speedpainting of the Forges of Carnekk of the Scions of Yaldabaoth"),
+    ],
+  },
   {
     id: "red-caps",
     name: "Red Caps",
