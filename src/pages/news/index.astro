@@ -1,5 +1,6 @@
 ---
 import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
 import { news } from "../../data/news";
 import "../../styles/global.css";
@@ -58,6 +59,7 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
       </section>
       <div class="sentinel" id="sentinel" aria-hidden="true"></div>
     </main>
+    <SiteFooter />
 
     <script>
       // Every card is in the HTML so search engines can follow the links.

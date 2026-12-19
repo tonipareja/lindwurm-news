@@ -1,19 +1,60 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { news } from "../data/news";
+import { newsEntries } from "../data/news";
 
-export function GET(context: APIContext) {
+// Feed readers and email services (RSS-to-email) need absolute links to images and pages.
+function absolutize(html: string, site: URL) {
+  return html.replace(/\b(src|href)="\/(?!\/)([^"]*)"/g, (_, attr, path) => `${attr}="${new URL(`/${path}`, site).href}"`);
+}
+
+// RSS asks for the file size of the cover image; it is read from public/ at build time.
+function fileSize(path: string) {
+  try {
+    return statSync(join(process.cwd(), "public", path)).size;
+  } catch {
+    return 0;
+  }
+}
+
+function imageType(path: string) {
+  const ext = path.split(".").pop()?.toLowerCase();
+  return ext === "jpg" || ext === "jpeg" ? "image/jpeg" : ext === "svg" ? "image/svg+xml" : `image/${ext}`;
+}
+
+export async function GET(context: APIContext) {
+  const site = context.site ?? new URL("https://lindwurmherald.com");
+
+  const items = await Promise.all(
+    newsEntries.map(async (entry) => {
+      const link = new URL(`/news/${entry.slug}/`, site).href;
+      const cover = new URL(entry.image, site).href;
+      const coverAlt = entry.coverAlt ?? entry.title;
+      const body = entry.compiledContent ? absolutize(await entry.compiledContent(), site) : `<p>${entry.excerpt}</p>`;
+
+      return {
+        title: entry.title,
+        description: entry.excerpt,
+        pubDate: new Date(entry.date),
+        link,
+        categories: [entry.category, "Warcrow"],
+        content: `<p><img src="${cover}" alt="${coverAlt.replace(/"/g, "&quot;")}" /></p>${body}<p><a href="${link}">Read it on Lindwurm Herald</a></p>`,
+        enclosure: { url: cover, length: fileSize(entry.image), type: imageType(entry.image) },
+      };
+    }),
+  );
+
   return rss({
     title: "Lindwurm Herald",
     description: "Unofficial Warcrow news: miniature releases, rules notes, lore and campaign reports.",
-    site: context.site ?? "https://lindwurmherald.com",
-    items: news.map((item) => ({
-      title: item.title,
-      description: item.excerpt,
-      pubDate: new Date(item.date),
-      link: `/news/${item.slug}/`,
-      categories: [item.category, "Warcrow"],
-    })),
-    customData: "<language>en</language>",
+    site,
+    items,
+    xmlns: { atom: "http://www.w3.org/2005/Atom" },
+    customData: [
+      "<language>en</language>",
+      `<atom:link href="${new URL("/rss.xml", site).href}" rel="self" type="application/rss+xml" />`,
+      `<image><url>${new URL("/og/warcrow-battleline.png", site).href}</url><title>Lindwurm Herald</title><link>${site.href}</link></image>`,
+    ].join(""),
   });
 }

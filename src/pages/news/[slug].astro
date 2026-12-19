@@ -1,6 +1,7 @@
 ---
 import ImageLightbox from "../../components/ImageLightbox.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import SiteMeta from "../../components/SiteMeta.astro";
 import { newsEntries } from "../../data/news";
 import "../../styles/global.css";
@@ -92,6 +93,7 @@ const articleJsonLd = [
         </section>
       </article>
     </main>
+    <SiteFooter />
     <ImageLightbox />
   </body>
 </html>

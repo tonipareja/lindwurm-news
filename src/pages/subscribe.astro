@@ -1,0 +1,62 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteMeta from "../components/SiteMeta.astro";
+import { newsletter } from "../data/newsletter";
+import "../styles/global.css";
+
+const site = Astro.site ?? new URL("https://lindwurmherald.com");
+const feedUrl = new URL("/rss.xml", site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SiteMeta
+      title="Follow Lindwurm Herald | Warcrow news by RSS and email"
+      description="Get every new Warcrow article from Lindwurm Herald as soon as it is published, by RSS feed or email."
+    />
+  </head>
+  <body>
+    <SiteHeader />
+
+    <main class="contact-page">
+      <section class="contact-panel subscribe-panel">
+        <p class="kicker">Follow the Herald</p>
+        <h1>Never miss a Warcrow article</h1>
+        {
+          newsletter.action && (
+            <>
+              <h2>By email</h2>
+              <p>One email for each new article: releases, profile breakdowns and rules changes. No spam, and you can leave at any time.</p>
+              <form class="newsletter-form" action={newsletter.action} method="post" target="_blank">
+                <label class="visually-hidden" for="subscribe-email">Email address</label>
+                <input id="subscribe-email" type="email" name={newsletter.emailField} placeholder="you@example.com" autocomplete="email" required />
+                <button type="submit">Subscribe</button>
+              </form>
+            </>
+          )
+        }
+        <h2>By RSS</h2>
+        <p>
+          Paste this address into a feed reader such as Feedly, Inoreader or NetNewsWire. Each new article shows up
+          there with its full text and pictures as soon as it is published.
+        </p>
+        <div class="feed-url">
+          <code>{feedUrl}</code>
+          <button type="button" data-copy={feedUrl}>Copy</button>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <script>
+      document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(button.dataset.copy ?? "");
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        });
+      });
+    </script>
+  </body>
+</html>
