@@ -32,7 +32,8 @@ const feedUrl = new URL("/rss.xml", site).href;
               <form class="newsletter-form" action={newsletter.action} method="post" target="_blank">
                 <label class="visually-hidden" for="subscribe-email">Email address</label>
                 <input id="subscribe-email" type="email" name={newsletter.emailField} placeholder="you@example.com" autocomplete="email" required />
-                <button type="submit">Subscribe</button>
+                <input type="hidden" name="embed" value="1" />
+            <button type="submit">Subscribe</button>
               </form>
             </>
           )
