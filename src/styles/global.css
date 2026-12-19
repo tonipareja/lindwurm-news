@@ -1299,3 +1299,28 @@ html:has(.lightbox[open]) {
     max-width: none;
   }
 }
+
+.map-labels {
+  pointer-events: none;
+  font-family: Georgia, "Times New Roman", serif;
+  paint-order: stroke;
+  stroke: rgba(8, 12, 13, 0.85);
+  stroke-linejoin: round;
+}
+
+.map-label {
+  fill: #f3eee2;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  stroke-width: 7px;
+}
+
+.map-place-label {
+  fill: #f3eee2;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  stroke-width: 5px;
+}

@@ -64,6 +64,27 @@ const panels = regions.map((region) => ({
                 ))
               }
             </g>
+            <g class="map-labels" aria-hidden="true">
+              {
+                regions.map((region) => (
+                  <text class="map-label" x={region.label[0]} y={region.label[1]} text-anchor="middle">
+                    {region.name}
+                  </text>
+                ))
+              }
+              {
+                places.map((place) => (
+                  <text
+                    class="map-place-label"
+                    x={place.x > 1600 ? place.x - 24 : place.x + 24}
+                    y={place.y + 8}
+                    text-anchor={place.x > 1600 ? "end" : "start"}
+                  >
+                    {place.name}
+                  </text>
+                ))
+              }
+            </g>
             <g class="map-places">
               {
                 places.map((place) => (

@@ -1,8 +1,8 @@
 /**
  * Data for the interactive map of Lindwurm (/map/).
  *
- * Coordinates are pixels on the map image (public/images/map/lindwurm-map.webp, 1920 x 1377).
- * Borders are not drawn on the official map, so region shapes are approximate.
+ * Coordinates are pixels on the map image (public/images/map/lindwurm-map.webp, 1920 x 1080).
+ * The map has no names or borders, so region shapes are approximate.
  *
  * To add a lore event, add an entry to `events` with the region it happened in and,
  * if it happened in a named city, the place id. `post` links a Lindwurm Herald article
@@ -12,7 +12,7 @@
 export const MAP_IMAGE = {
   src: "/images/map/lindwurm-map.webp",
   width: 1920,
-  height: 1377,
+  height: 1080,
 };
 
 export type MapRegion = {
@@ -20,6 +20,8 @@ export type MapRegion = {
   name: string;
   /** Short description shown when the region is selected. */
   summary: string;
+  /** Where the region's name is written on the map. */
+  label: [number, number];
   /** One or more polygons, each a list of [x, y] points. */
   shapes: [number, number][][];
   /** Official page about this nation, if any. */
@@ -50,32 +52,29 @@ export type MapEvent = {
 
 const NATION = "https://warcrow.com/en/games/warcrow/nation";
 const UNIVERSE = "https://warcrow.com/en/universe";
+const NEWS = "https://warcrow.com/en/news";
 
 export const regions: MapRegion[] = [
   {
     id: "northern-tribes",
     name: "Northern Tribes",
     summary:
-      "The Boreal Lands, held for centuries by the orcs and varank of the Northern Tribes. From the cold north they raid humans, dwarves and elves alike.",
+      "The Boreal Lands and the coast of Grjotgard, held for centuries by the orcs and varank of the Northern Tribes. From the cold north they raid humans, dwarves and elves alike.",
     source: `${NATION}/northern-tribes`,
+    label: [820, 90],
     shapes: [
-      [
-        [380, 170], [470, 140], [1000, 60], [1700, 40], [1890, 60], [1890, 330], [1740, 320], [1560, 290],
-        [1320, 260], [1200, 330], [1000, 380], [820, 330], [720, 430], [660, 450], [600, 380], [540, 250], [430, 240],
-      ],
+      [[380, 0], [1920, 0], [1920, 100], [1700, 150], [1600, 170], [1350, 200], [1280, 260], [1150, 330], [1000, 400], [850, 440], [770, 470], [720, 440], [660, 400], [560, 280], [420, 250]],
     ],
   },
   {
     id: "mounthaven",
     name: "Mounthaven",
     summary:
-      "The smallest nation of Lindwurm and the home of the dwarves, devoted to their ancestors and to the Master Plan they have prepared for the Last War.",
+      "The smallest nation of Lindwurm. Its dwarves live in villages, towns and cities along the mountain ranges, reaching deep into the caverns, devoted to their ancestors and to the Master Plan for the Last War.",
     source: `${NATION}/mounthaven`,
+    label: [330, 430],
     shapes: [
-      [
-        [60, 480], [300, 350], [430, 330], [560, 420], [650, 450], [760, 470], [840, 520], [800, 600], [700, 660],
-        [620, 700], [560, 780], [420, 820], [250, 700], [60, 760],
-      ],
+      [[60, 440], [200, 420], [300, 330], [420, 280], [550, 330], [640, 400], [690, 425], [720, 480], [760, 520], [700, 580], [620, 600], [560, 620], [450, 640], [350, 600], [250, 640], [100, 600]],
     ],
   },
   {
@@ -84,89 +83,131 @@ export const regions: MapRegion[] = [
     summary:
       "The human kingdom founded by descendants of the ancient Widhta tribes after the fall of the elven empire of Gae Assail. Its knights and priestesses fight under the Moon Goddesses.",
     source: `${NATION}/feudom`,
+    label: [990, 500],
     shapes: [
-      [
-        [640, 720], [720, 650], [820, 600], [870, 520], [1000, 420], [1200, 350], [1380, 380], [1350, 600],
-        [1280, 800], [1100, 830], [900, 780], [820, 820], [700, 790],
-      ],
+      [[560, 620], [700, 580], [760, 520], [850, 440], [1000, 400], [1150, 330], [1280, 260], [1300, 320], [1260, 450], [1180, 550], [1050, 600], [900, 620], [860, 700], [950, 700], [1100, 690], [1200, 670], [1300, 640], [1310, 760], [1150, 790], [1000, 780], [880, 720], [850, 800], [760, 900], [650, 880], [600, 760]],
     ],
   },
   {
     id: "hegemony-of-embersig",
     name: "Hegemony of Embersig",
     summary:
-      "A young, expanding human empire held together by the Black Legion, its diplomats and its spies. Aestari elves and Ghent dwarves live within its borders.",
+      "The largest empire of Lindwurm: young, expanding and held together by the Black Legion, its diplomats and its spies. Aestari elves and Ghent dwarves live within its borders.",
     source: `${NATION}/hegemony-of-embersig`,
+    label: [370, 990],
     shapes: [
-      [
-        [40, 780], [250, 720], [420, 840], [560, 800], [700, 860], [860, 880], [1000, 960], [980, 1200],
-        [1000, 1340], [40, 1340],
-      ],
+      [[0, 620], [100, 600], [250, 640], [350, 600], [450, 640], [560, 620], [600, 760], [650, 880], [760, 900], [850, 880], [950, 890], [1000, 1080], [0, 1080]],
     ],
   },
   {
     id: "syenann",
     name: "Sÿenann",
     summary:
-      "The elves of the Great Forest, the only beings able to cross its portals of light. They settled there after the civil war that ended Gae Assail.",
+      "The Great Forest spreads across the land and borders every nation. Its elves are the only beings able to cross its Light Gates, and they settled there after the civil war that ended Gae Assail.",
     source: `${NATION}/syenann`,
+    label: [1765, 390],
     shapes: [
-      [
-        [1720, 320], [1890, 320], [1890, 1000], [1760, 980], [1680, 800], [1740, 660], [1770, 560], [1700, 450],
-      ],
+      [[1600, 180], [1700, 150], [1920, 100], [1920, 860], [1650, 850], [1640, 740], [1750, 650], [1830, 560], [1760, 450], [1720, 320], [1640, 250]],
+      [[1000, 1080], [1010, 950], [1060, 890], [1150, 880], [1240, 920], [1260, 1000], [1240, 1080]],
+      [[200, 660], [290, 640], [370, 680], [380, 800], [350, 900], [250, 900], [200, 820]],
     ],
   },
   {
-    id: "the-fog",
-    name: "The Fog",
+    id: "assail",
+    name: "Assail",
     summary:
-      "The Mist of Lindwurm: reddish and deadly. For centuries it stayed contained in a few regions, but it now pulses more strongly and appears in unexpected places.",
-    source: UNIVERSE,
+      "The greatest island of the central archipelago, largely feudal. Half of it lies under the Fog, the reddish and deadly Mist of Lindwurm. The capital of the ancient Elven Empire once stood here.",
+    source: `${NEWS}/geography-of-lindwurm`,
+    label: [1440, 690],
     shapes: [
-      [
-        [1430, 320], [1550, 340], [1600, 450], [1700, 500], [1760, 560], [1700, 640], [1560, 720], [1500, 760],
-        [1360, 830], [1240, 840], [1240, 800], [1340, 760], [1380, 650], [1400, 520], [1430, 420],
-      ],
-      [
-        [1320, 300], [1360, 230], [1540, 110], [1570, 130], [1500, 230], [1420, 300],
-      ],
+      [[1320, 350], [1400, 340], [1470, 420], [1520, 500], [1560, 450], [1620, 500], [1720, 540], [1700, 620], [1600, 640], [1560, 700], [1450, 770], [1350, 790], [1310, 700], [1310, 560], [1350, 450]],
+    ],
+  },
+  {
+    id: "merchants-alliance",
+    name: "Merchants' Alliance",
+    summary:
+      "The southern deserts, where the Merchants' Alliance holds power over the lands bathed by the Golden Sea. The Serpent's Path crosses the Baklhia Desert.",
+    source: `${NEWS}/geography-of-lindwurm`,
+    label: [1450, 1010],
+    shapes: [
+      [[1240, 1080], [1260, 1000], [1260, 900], [1400, 880], [1650, 870], [1700, 1080]],
     ],
   },
 ];
 
 export const places: MapPlace[] = [
-  { id: "knoll", name: "Knoll", x: 662, y: 418, region: "northern-tribes" },
-  { id: "brunna", name: "Brunna", x: 728, y: 525, region: "mounthaven" },
-  { id: "havraincourt", name: "Havraincourt", x: 670, y: 705, region: "feudom" },
-  { id: "arkhadja", name: "Arkhadja", x: 434, y: 916, region: "hegemony-of-embersig" },
-  { id: "nemed", name: "Nemed", x: 1856, y: 561, region: "syenann" },
-  { id: "hawthorn-point", name: "Hawthorn Point", x: 1701, y: 610, region: "the-fog" },
+  { id: "knoll", name: "Knoll", x: 705, y: 415, region: "northern-tribes" },
+  { id: "brunna", name: "Brunna", x: 735, y: 505, region: "mounthaven" },
+  { id: "havraincourt", name: "Havraincourt", x: 695, y: 690, region: "feudom" },
+  { id: "arkhadja", name: "Arkhadja", x: 420, y: 840, region: "hegemony-of-embersig" },
+  { id: "nemed", name: "Nemed", x: 1840, y: 520, region: "syenann" },
+  { id: "hawthorn-point", name: "Hawthorn Point", x: 1615, y: 622, region: "assail" },
 ];
 
 export const events: MapEvent[] = [
   {
-    id: "fog-spreads",
+    id: "fall-of-gae-assail",
+    title: "The fall of Gae Assail",
+    text: "The elven empire of Gae Assail, whose capital stood on the island of Assail, collapsed in a civil war between two elven factions. A no man's land on the island still hides treasures of that empire.",
+    region: "assail",
+    when: "More than a thousand years ago",
+    source: `${NEWS}/feudom`,
+  },
+  {
+    id: "fog-on-assail",
     title: "The Fog stirs",
-    text: "Contained for centuries in regions such as the island of Assail, the Fog now pulses more intensely and has begun to appear in places no one expected.",
-    region: "the-fog",
+    text: "Contained on Assail for centuries, advancing and retreating, the Fog now pulses more intensely and has begun to appear in places no one expected.",
+    region: "assail",
     when: "In recent years",
     source: UNIVERSE,
+  },
+  {
+    id: "founding-of-hawthorn-point",
+    title: "The founding of Hawthorn Point",
+    text: "At some point the Fog withdrew from the south-eastern side of Assail. Sailors driven ashore by a storm landed there and founded the city of Hawthorn Point.",
+    region: "assail",
+    place: "hawthorn-point",
+    source: `${NEWS}/the-world`,
+  },
+  {
+    id: "war-for-hawthorn-point",
+    title: "War for the free port",
+    text: "The nations rushed to the coast freed from the Fog, and their rival interests grew into armed conflict. After some years Hawthorn Point became a free port and a neutral settlement, though raids on the freed lands never stopped.",
+    region: "assail",
+    place: "hawthorn-point",
+    source: `${NEWS}/the-world`,
   },
   {
     id: "raid-in-the-mists",
     title: "A raid deep within the Mists",
     text: "A party of dwarven explorers ventured into the Mists that surround Hawthorn Point. Zsoka was its sole survivor.",
-    region: "the-fog",
+    region: "assail",
     place: "hawthorn-point",
     source: `${NATION}/mounthaven`,
   },
   {
     id: "rebuilding-of-hawthorn-point",
     title: "The Rebuilding of Hawthorn Point",
-    text: "The coastal city was rebuilt in great haste. Zsoka chose to stay there with her best friend, the Sÿenann elf Darach, instead of going back to the dwarven lands.",
-    region: "the-fog",
+    text: "The city was rebuilt in great haste. Zsoka chose to stay there with her best friend, the Sÿenann elf Darach, instead of going back to the dwarven lands.",
+    region: "assail",
     place: "hawthorn-point",
     source: `${NATION}/mounthaven`,
+  },
+  {
+    id: "rise-of-the-widhta",
+    title: "The Widhta unite the land",
+    text: "The Widhta, a people once ruled by the elves, unified part of the lands torn apart by the elven civil war. Their union became the basis of the Kingdom of Feudom.",
+    region: "feudom",
+    when: "After the fall of Gae Assail",
+    source: `${NEWS}/feudom`,
+  },
+  {
+    id: "treaty-of-the-cauldron",
+    title: "The Treaty of the Cauldron",
+    text: "Signed when the Kingdom of Feudom was founded, the treaty kept relations between Feudom and the dwarves of Mounthaven peaceful, until the northern invasion raised tensions again.",
+    region: "mounthaven",
+    source: `${NEWS}/mounthaven`,
   },
   {
     id: "biwa-returns-to-brunna",
@@ -178,6 +219,37 @@ export const events: MapEvent[] = [
     source: `${NATION}/mounthaven`,
   },
   {
+    id: "northern-invasion",
+    title: "The Tribes descend from the north",
+    text: "Orcs and varank came down from the Boreal Lands and took the dwarven territories of Chains Island and Grjotgard. Mounthaven was forced to sign a non-aggression pact and a trade agreement with the occupying army.",
+    region: "northern-tribes",
+    source: `${NEWS}/mounthaven`,
+  },
+  {
+    id: "torques-and-tiara",
+    title: "The Agreement of the Torques and the Tiara",
+    text: "Princess Olga of Mounthaven sealed a pact with Ahlwardt, the Ice Bear, one of the leaders of the Northern Tribes.",
+    region: "northern-tribes",
+    source: `${NATION}/mounthaven`,
+  },
+  {
+    id: "fog-drives-south",
+    title: "Fleeing the Fog",
+    text: "The Fog has spread through the northern lands, and the Tribes are moving south, where they expect it to be less widespread.",
+    region: "northern-tribes",
+    when: "In recent years",
+    source: `${NEWS}/the-fog`,
+  },
+  {
+    id: "sandor-akos-mutiny",
+    title: "The Crow deserts the Hegemony",
+    text: "Born in Arkhadja, Sándor Ákos served the Hegemony loyally until one brutal winter in the Brukkabhan Swamps, when the mutineers were massacred. He fled by ship from Olissipe and reached Hawthorn Point as a sellsword.",
+    region: "hegemony-of-embersig",
+    place: "arkhadja",
+    post: "2026-12-18-sandor-akos-profile-analysis",
+    source: `${NEWS}/sandor-akos-lore`,
+  },
+  {
     id: "meeting-in-arkhadja",
     title: "A secret meeting in Arkhadja",
     text: "Zsoka and Darach travelled to Arkhadja to meet Nayra Caladren, Dean of the Order of the Aeon. Few know of it: the news was whispered by a bird.",
@@ -187,11 +259,13 @@ export const events: MapEvent[] = [
     source: `${NATION}/mounthaven`,
   },
   {
-    id: "torques-and-tiara",
-    title: "The Agreement of the Torques and the Tiara",
-    text: "Princess Olga of Mounthaven sealed a pact with Ahlwardt, the Ice Bear, one of the leaders of the Northern Tribes.",
-    region: "northern-tribes",
-    source: `${NATION}/mounthaven`,
+    id: "gathering-at-nemed",
+    title: "The gathering at Nemed",
+    text: "Every year the Great Aoidoi gather in the clearing of Nemed, in Maevhan, to recount the fall of the Elven Empire at Gae Assail and the Sacrifice of Liberation.",
+    region: "syenann",
+    place: "nemed",
+    when: "Every year",
+    source: `${NEWS}/geography-of-lindwurm`,
   },
   {
     id: "forest-of-ashes",
@@ -206,4 +280,5 @@ export const events: MapEvent[] = [
 export const relatedPosts: Record<string, string[]> = {
   mounthaven: ["2026-12-18-beasteed-riders-profile"],
   "northern-tribes": ["2026-12-18-tattooist-nerf-december-hotfix"],
+  "hegemony-of-embersig": ["2026-12-18-sandor-akos-profile-analysis"],
 };
