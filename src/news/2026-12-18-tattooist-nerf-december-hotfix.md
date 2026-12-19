@@ -5,7 +5,7 @@ category: "Rules"
 date: "2026-12-17"
 order: 2
 readingTime: "4 min"
-image: "/images/warcrow-2026/hersir-and-tattooist.webp"
+image: "/images/covers/hersir-and-tattooist.webp"
 coverAlt: "The Northern Tribes Hersir and Tattooist miniatures"
 ---
 

@@ -6,7 +6,7 @@ date: "2026-12-16"
 updated: "2026-12-19"
 order: 1
 readingTime: "4 min"
-image: "/images/warcrow-2026/sandor-akos.webp"
+image: "/images/covers/sandor-akos.webp"
 coverAlt: "The Sándor Ákos mercenary miniature riding his stag Mohay"
 ---
 

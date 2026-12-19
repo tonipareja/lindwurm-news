@@ -4,7 +4,7 @@ excerpt: "Four Warcrow pre-orders land on 31 January: Rasha Aoric for Mounthaven
 category: "Miniatures"
 date: "2026-12-19"
 readingTime: "5 min"
-image: "/images/warcrow-2027/rasha-aoric.webp"
+image: "/images/covers/rasha-aoric.webp"
 coverAlt: "The Rasha Aoric miniature, a Mounthaven officer riding a horned mount"
 ---
 

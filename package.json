@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "og": "node scripts/og-images.mjs",
+    "covers": "node scripts/covers.mjs",
     "prebuild": "node scripts/og-images.mjs",
     "dev": "astro dev",
     "build": "astro build",
