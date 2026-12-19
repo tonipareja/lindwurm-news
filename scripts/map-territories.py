@@ -56,6 +56,8 @@ lab=fill(lab)
 # merchants: pale lands of the south-east, where the purple coasts are
 yy,xx=np.mgrid[0:h,0:w]
 lab[(lab==5)&(xx>1690)&(yy>760)&(yy<1150)]=8
+# the ochre lands north of the Sÿenann forest belong to no one (Toni)
+lab[(lab==4)&(xx>1550)&(yy<520)]=5
 
 import json
 ids={2:"northern-tribes",3:"mounthaven",4:"hegemony-of-embersig",6:"feudom",7:"syenann",8:"merchants-alliance",9:"assail"}

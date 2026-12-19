@@ -93,7 +93,7 @@ export const regions: MapRegion[] = [
     id: "assail",
     name: "Assail",
     summary:
-      "The greatest island of the central archipelago, largely feudal. Half of it lies under the Fog, the reddish and deadly Mist of Lindwurm. The capital of the ancient Elven Empire once stood here.",
+      "What remains of Gae Assail, the elven empire destroyed long ago, whose capital stood on this island. Half of it lies under the Fog, the reddish and deadly Mist of Lindwurm, and no nation holds it.",
     source: `${NEWS}/geography-of-lindwurm`,
     label: [1560, 560],
   },
