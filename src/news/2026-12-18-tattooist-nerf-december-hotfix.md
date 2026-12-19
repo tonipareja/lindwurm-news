@@ -2,7 +2,7 @@
 title: "December hotfix: the Tattooist loses two skills"
 excerpt: "The last Warcrow Army update of 2026 strips Hallucinogenic Mushrooms and Breathe the Spirit of the Totem from the Northern Tribes Tattooist. Here is what is left on the card, and what it means for Varank lists."
 category: "Rules"
-date: "2026-12-18"
+date: "2026-12-17"
 order: 2
 readingTime: "4 min"
 image: "/images/warcrow-2026/hersir-and-tattooist.webp"

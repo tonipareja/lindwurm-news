@@ -2,7 +2,7 @@
 title: "Warcrow in 2026: every miniature release, month by month"
 excerpt: "From the Clouded in January to the Beasteed Riders in December: 39 releases, the arrival of Mounthaven and the Red Caps, and a full year of new miniatures."
 category: "Miniatures"
-date: "2026-12-18"
+date: "2026-12-15"
 readingTime: "6 min"
 image: "/images/warcrow-2026-year-in-review.svg"
 featured: true

@@ -2,7 +2,7 @@
 title: "Sándor Ákos, the Crow: a 25-point mercenary every army can hire"
 excerpt: "The 25th anniversary mercenary is in every Warcrow army list. We break down his profile: a fast lone rider who rides through enemy units and, once per game, turns into a real threat for four turns."
 category: "Rules"
-date: "2026-12-18"
+date: "2026-12-16"
 updated: "2026-12-19"
 order: 1
 readingTime: "4 min"
