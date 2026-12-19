@@ -1,0 +1,6 @@
+[
+  { "name": "rasha-aoric", "cutout": "rasha-aoric.webp", "faction": "mounthaven" },
+  { "name": "beasteed-riders", "cutout": "beasteed-riders.webp", "faction": "mounthaven" },
+  { "name": "hersir-and-tattooist", "cutout": "hersir-and-tattooist.webp", "faction": "northern-tribes", "label": "Northern Tribes" },
+  { "name": "sandor-akos", "cutout": "sandor-akos.webp", "faction": "mercenary", "label": "Mercenary" }
+]
