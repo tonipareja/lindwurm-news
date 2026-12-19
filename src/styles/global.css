@@ -116,6 +116,16 @@ nav a.active {
   position: relative;
 }
 
+nav a.feed-link {
+  padding: 0;
+  border: 1px solid var(--line);
+}
+
+nav a.feed-link:hover {
+  border-color: var(--gold);
+}
+
+.feed-link,
 .search-toggle {
   display: grid;
   width: 40px;
@@ -127,12 +137,14 @@ nav a.active {
   cursor: pointer;
 }
 
+.feed-link:hover,
 .search-toggle:hover,
 .search-toggle[aria-expanded="true"] {
   border-color: var(--gold);
   color: var(--ink);
 }
 
+.feed-link svg,
 .search-toggle svg {
   width: 19px;
   height: 19px;
