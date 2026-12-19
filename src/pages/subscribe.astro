@@ -2,7 +2,6 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteMeta from "../components/SiteMeta.astro";
-import { newsletter } from "../data/newsletter";
 import "../styles/global.css";
 
 const site = Astro.site ?? new URL("https://lindwurmherald.com");
@@ -13,8 +12,8 @@ const feedUrl = new URL("/rss.xml", site).href;
 <html lang="en">
   <head>
     <SiteMeta
-      title="Follow Lindwurm Herald | Warcrow news by RSS and email"
-      description="Get every new Warcrow article from Lindwurm Herald as soon as it is published, by RSS feed or email."
+      title="Follow Lindwurm Herald | Warcrow news by RSS"
+      description="Get every new Warcrow article from Lindwurm Herald as soon as it is published, in your RSS reader."
     />
   </head>
   <body>
@@ -24,20 +23,6 @@ const feedUrl = new URL("/rss.xml", site).href;
       <section class="contact-panel subscribe-panel">
         <p class="kicker">Follow the Herald</p>
         <h1>Never miss a Warcrow article</h1>
-        {
-          newsletter.action && (
-            <>
-              <h2>By email</h2>
-              <p>One email for each new article: releases, profile breakdowns and rules changes. No spam, and you can leave at any time.</p>
-              <form class="newsletter-form" action={newsletter.action} method="post" target="_blank">
-                <label class="visually-hidden" for="subscribe-email">Email address</label>
-                <input id="subscribe-email" type="email" name={newsletter.emailField} placeholder="you@example.com" autocomplete="email" required />
-                <input type="hidden" name="embed" value="1" />
-            <button type="submit">Subscribe</button>
-              </form>
-            </>
-          )
-        }
         <h2>By RSS</h2>
         <p>
           Paste this address into a feed reader such as Feedly, Inoreader or NetNewsWire. Each new article shows up
