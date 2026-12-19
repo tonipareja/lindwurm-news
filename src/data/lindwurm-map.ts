@@ -98,6 +98,13 @@ export const regions: MapRegion[] = [
     label: [1560, 560],
   },
   {
+    id: "northern-fog",
+    name: "The Fog in the north",
+    summary:
+      "The Fog has reached the lands of the north. No one holds what lies beneath it, and the Northern Tribes are moving south to escape it.",
+    source: `${NEWS}/the-fog`,
+  },
+  {
     id: "merchants-alliance",
     name: "Merchants' Alliance",
     summary:
@@ -207,7 +214,7 @@ export const events: MapEvent[] = [
     id: "fog-drives-south",
     title: "Fleeing the Fog",
     text: "The Fog has spread through the northern lands, and the Tribes are moving south, where they expect it to be less widespread.",
-    region: "northern-tribes",
+    region: "northern-fog",
     when: "In recent years",
     source: `${NEWS}/the-fog`,
   },

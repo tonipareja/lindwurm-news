@@ -12,6 +12,7 @@ from scipy import ndimage as ndi
 im=cv2.imread(sys.argv[1]); hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV).astype(int)
 H,S,V=hsv[...,0],hsv[...,1],hsv[...,2]
 h,w=H.shape
+yy,xx=np.mgrid[0:h,0:w]
 lab=np.zeros((h,w),np.uint8)
 lab[(H>=85)&(H<=115)&(V<150)]=1
 lab[(S<35)&(V>215)&((H>=60)&(H<=130)|(S<15))]=2
@@ -44,17 +45,21 @@ for c,k in [(3,9),(6,11)]:
   m=(lab==c).astype(np.uint8); o=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))
   lab[(m==1)&(o==0)]=0
 lab=fill(lab)
+# the Fog is drawn as pink hatching over white: on Assail, and on the northern island
+lab[(lab==2)&(xx>1230)&(yy>300)&(yy<860)]=9
+north=np.zeros((h,w),np.uint8)
+cv2.fillPoly(north,[np.array([[1300,330],[1330,240],[1450,160],[1560,100],[1590,130],[1520,230],[1440,300],[1380,340]])],1)
 # fog: close holes
 fog=(lab==9).astype(np.uint8); fogc=cv2.morphologyEx(fog,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)))
 lab[(fogc==1)&(lab!=1)]=9
+lab[(north==1)&(lab!=1)]=10
 # remove small components
-for c in [2,3,4,5,6,7,9]:
+for c in [2,3,4,5,6,7,9,10]:
   n,cc,st,_=cv2.connectedComponentsWithStats((lab==c).astype(np.uint8))
   small=np.isin(cc,[i for i in range(1,n) if st[i,4]<500])
   lab[small]=0
 lab=fill(lab)
 # merchants: pale lands of the south-east, where the purple coasts are
-yy,xx=np.mgrid[0:h,0:w]
 lab[(lab==5)&(xx>1690)&(yy>760)&(yy<1150)]=8
 # the ochre lands north of the Sÿenann forest belong to no one (Toni)
 lab[(lab==4)&(xx>1550)&(yy<520)]=5
@@ -70,7 +75,7 @@ for i in range(1,n):
 lab=fill(lab)
 
 import json
-ids={2:"northern-tribes",3:"mounthaven",4:"hegemony-of-embersig",6:"feudom",7:"syenann",8:"merchants-alliance",9:"assail"}
+ids={2:"northern-tribes",3:"mounthaven",4:"hegemony-of-embersig",6:"feudom",7:"syenann",8:"merchants-alliance",9:"assail",10:"northern-fog"}
 out={}
 for c,rid in ids.items():
   m=(lab==c).astype(np.uint8)
