@@ -1049,3 +1049,253 @@ html:has(.lightbox[open]) {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Interactive map of Lindwurm (/map/) */
+.map-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) 18px 0;
+}
+
+.map-intro {
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.map-intro h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.05;
+}
+
+.map-intro p:last-child {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.map-frame {
+  overflow: auto;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--deep);
+}
+
+.lindwurm-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-region {
+  fill: rgba(213, 183, 107, 0);
+  stroke: rgba(213, 183, 107, 0);
+  stroke-width: 4;
+  stroke-dasharray: 14 8;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.map-region:hover,
+.map-region:focus-visible {
+  fill: rgba(213, 183, 107, 0.16);
+  stroke: rgba(213, 183, 107, 0.7);
+  outline: none;
+}
+
+.map-region.is-active {
+  fill: rgba(213, 183, 107, 0.22);
+  stroke: var(--gold);
+}
+
+.map-place {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-place-hit {
+  fill: transparent;
+}
+
+.map-place-ring {
+  fill: rgba(213, 183, 107, 0.15);
+  stroke: var(--gold);
+  stroke-width: 3;
+  transition: r 0.2s ease, fill 0.2s ease;
+}
+
+.map-place:hover .map-place-ring,
+.map-place:focus-visible .map-place-ring,
+.map-place.is-active .map-place-ring {
+  r: 18px;
+  fill: rgba(141, 43, 38, 0.75);
+}
+
+.map-panel {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  padding: 24px;
+  background: rgba(23, 34, 35, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.map-panel-section {
+  display: grid;
+  gap: 14px;
+}
+
+.map-panel-section[hidden],
+.map-events li[hidden],
+.map-panel [hidden] {
+  display: none;
+}
+
+.map-panel h2 {
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.map-panel h3 {
+  margin: 8px 0 0;
+  color: var(--gold);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.map-panel p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.map-panel button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-region-list,
+.map-events,
+.map-posts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-region-list button,
+.map-places-list button {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--ink);
+  text-align: left;
+  background: rgba(8, 12, 13, 0.4);
+  border: 1px solid var(--line);
+}
+
+.map-region-list button:hover,
+.map-places-list button:hover {
+  border-color: var(--gold);
+}
+
+.map-places-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-places-list button {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.map-back,
+.map-filter-note button {
+  justify-self: start;
+  padding: 0;
+  color: var(--gold);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: none;
+  border: 0;
+}
+
+.map-back::before {
+  content: "← ";
+}
+
+.map-filter-note {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.map-events li {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  background: rgba(8, 12, 13, 0.4);
+  border-left: 3px solid var(--copper);
+}
+
+.map-events small {
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.map-events p {
+  font-size: 0.95rem;
+}
+
+.map-posts a {
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.map-posts a:hover,
+.map-source:hover {
+  color: var(--gold);
+}
+
+.map-source {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.map-credit {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 960px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lindwurm-map {
+    width: 900px;
+    max-width: none;
+  }
+}
