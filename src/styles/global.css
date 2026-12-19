@@ -966,23 +966,6 @@ html:has(.lightbox[open]) {
   gap: 12px;
 }
 
-.newsletter-form {
-  display: flex;
-  gap: 8px;
-}
-
-.newsletter-form input {
-  min-width: 0;
-  width: 240px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-}
-
-.newsletter-form button,
 .rss-link {
   display: inline-flex;
   align-items: center;
@@ -995,11 +978,6 @@ html:has(.lightbox[open]) {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-}
-
-.newsletter-form button {
-  background: var(--gold);
-  color: var(--deep);
 }
 
 .rss-link svg {
@@ -1016,8 +994,7 @@ html:has(.lightbox[open]) {
   stroke: none;
 }
 
-.rss-link:hover,
-.newsletter-form button:hover {
+.rss-link:hover {
   filter: brightness(1.12);
 }
 
@@ -1032,24 +1009,6 @@ html:has(.lightbox[open]) {
   color: var(--gold);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-@media (max-width: 560px) {
-  .newsletter-form {
-    width: 100%;
-  }
-
-  .newsletter-form input {
-    flex: 1;
-  }
-}
 
 .subscribe-panel h2 {
   margin-top: 12px;
