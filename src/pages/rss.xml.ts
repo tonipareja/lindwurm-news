@@ -4,6 +4,9 @@ import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { newsEntries } from "../data/news";
 
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 // Feed readers and email services (RSS-to-email) need absolute links to images and pages.
 function absolutize(html: string, site: URL) {
   return html.replace(/\b(src|href)="\/(?!\/)([^"]*)"/g, (_, attr, path) => `${attr}="${new URL(`/${path}`, site).href}"`);
@@ -31,7 +34,7 @@ export async function GET(context: APIContext) {
       const link = new URL(`/news/${entry.slug}/`, site).href;
       const cover = new URL(entry.image, site).href;
       const coverAlt = entry.coverAlt ?? entry.title;
-      const body = entry.compiledContent ? absolutize(await entry.compiledContent(), site) : `<p>${entry.excerpt}</p>`;
+      const body = entry.compiledContent ? absolutize(await entry.compiledContent(), site) : `<p>${escapeHtml(entry.excerpt)}</p>`;
 
       return {
         title: entry.title,
@@ -39,7 +42,7 @@ export async function GET(context: APIContext) {
         pubDate: new Date(entry.date),
         link,
         categories: [entry.category, "Warcrow"],
-        content: `<p><img src="${cover}" alt="${coverAlt.replace(/"/g, "&quot;")}" /></p>${body}<p><a href="${link}">Read it on Lindwurm Herald</a></p>`,
+        content: `<p><img src="${cover}" alt="${escapeHtml(coverAlt)}" /></p>${body}<p><a href="${link}">Read it on Lindwurm Herald</a></p>`,
         enclosure: { url: cover, length: fileSize(entry.image), type: imageType(entry.image) },
       };
     }),
