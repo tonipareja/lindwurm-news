@@ -1,0 +1,274 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteMeta from "../components/SiteMeta.astro";
+import { news } from "../data/news";
+import { MAP_IMAGE, regions, places, events, relatedPosts } from "../data/lindwurm-map";
+import territories from "../data/lindwurm-territories.json";
+import "../styles/global.css";
+
+const territoryPaths: Record<string, string> = territories;
+
+const placeName = (id?: string) => places.find((place) => place.id === id)?.name;
+
+const panels = regions.map((region) => ({
+  ...region,
+  places: places.filter((place) => place.region === region.id),
+  events: events.filter((event) => event.region === region.id),
+  posts: (relatedPosts[region.id] ?? [])
+    .map((slug) => news.find((item) => item.slug === slug))
+    .filter((item) => item !== undefined),
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SiteMeta
+      title="Map of Lindwurm | Lindwurm Herald"
+      description="An interactive map of Lindwurm, the world of Warcrow: its nations, cities and the events of the lore, region by region."
+    />
+  </head>
+  <body>
+    <SiteHeader />
+
+    <main class="map-page">
+      <header class="map-intro">
+        <p class="kicker">Atlas</p>
+        <h1>The map of Lindwurm</h1>
+        <p>Choose a region or a city to read what the chronicles tell about it.</p>
+      </header>
+
+      <div class="map-layout">
+        <div class="map-frame">
+          <svg
+            class="lindwurm-map"
+            viewBox={`0 0 ${MAP_IMAGE.width} ${MAP_IMAGE.height}`}
+            role="group"
+            aria-label="Map of Lindwurm"
+          >
+            <image href={MAP_IMAGE.src} width={MAP_IMAGE.width} height={MAP_IMAGE.height} />
+            <g class="map-regions">
+              {
+                regions.map((region) => (
+                  <path
+                    class="map-region"
+                    d={territoryPaths[region.id] ?? ""}
+                    data-region={region.id}
+                    tabindex="0"
+                    role="button"
+                    aria-label={region.name}
+                  >
+                    <title>{region.name}</title>
+                  </path>
+                ))
+              }
+            </g>
+            <g class="map-labels" aria-hidden="true">
+              {
+                regions.map(
+                  (region) =>
+                    region.label && (
+                      <text class="map-label" y={region.label[1]} text-anchor="middle">
+                        {region.name.split(" ").map((word, index) => (
+                          <tspan x={region.label![0]} dy={index === 0 ? 0 : "1.1em"}>
+                            {word}
+                          </tspan>
+                        ))}
+                      </text>
+                    ),
+                )
+              }
+            </g>
+            <g class="map-places">
+              {
+                places.map((place) => (
+                  <g
+                    class="map-place"
+                    data-place={place.id}
+                    data-region={place.region}
+                    transform={`translate(${place.x} ${place.y})`}
+                    tabindex="0"
+                    role="button"
+                    aria-label={place.name}
+                  >
+                    <title>{place.name}</title>
+                    <circle class="map-place-hit" r="26" />
+                    <circle class="map-place-ring" r="13" />
+                  </g>
+                ))
+              }
+            </g>
+          </svg>
+        </div>
+
+        <aside class="map-panel" aria-live="polite">
+          <section class="map-panel-section" data-panel="">
+            <p class="kicker">Lindwurm</p>
+            <h2>A world in the light of Warcrow</h2>
+            <p>
+              Beneath the crust of Lindwurm lie vast reserves of orichalcum, a mineral that resonates with the magic of
+              the stars. As the Warcrow star draws near, magic rises again, and with it the ambitions of every nation.
+            </p>
+            <ul class="map-region-list">
+              {
+                regions.map((region) => (
+                  <li>
+                    <button type="button" data-select={region.id}>
+                      {region.name}
+                    </button>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          {
+            panels.map((region) => (
+              <section class="map-panel-section" data-panel={region.id} hidden>
+                <button class="map-back" type="button" data-select="">
+                  All regions
+                </button>
+                <h2>{region.name}</h2>
+                <p>{region.summary}</p>
+
+                {region.places.length > 0 && (
+                  <div class="map-places-list">
+                    {region.places.map((place) => (
+                      <button type="button" data-select={place.id}>
+                        {place.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <h3>Chronicles</h3>
+                <p class="map-filter-note" hidden>
+                  <span />
+                  <button type="button" data-select={region.id}>
+                    Show all
+                  </button>
+                </p>
+                {region.events.length > 0 ? (
+                  <ol class="map-events">
+                    {region.events.map((event) => (
+                      <li data-event-place={event.place ?? ""}>
+                        {(event.when || event.place) && (
+                          <small>{[placeName(event.place), event.when].filter(Boolean).join(" · ")}</small>
+                        )}
+                        <strong>{event.title}</strong>
+                        <p>{event.text}</p>
+                        {event.post && (
+                          <a class="text-link" href={`/news/${event.post}/`}>
+                            Read on the Herald
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                <p class="map-empty" hidden={region.events.length > 0}>
+                  No chronicles recorded here yet.
+                </p>
+
+                {region.posts.length > 0 && (
+                  <>
+                    <h3>From the Herald</h3>
+                    <ul class="map-posts">
+                      {region.posts.map((post) => (
+                        <li>
+                          <a href={`/news/${post.slug}/`}>{post.title}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                {region.source && (
+                  <a class="map-source" href={region.source} rel="noopener" target="_blank">
+                    Official lore source
+                  </a>
+                )}
+              </section>
+            ))
+          }
+        </aside>
+      </div>
+
+      <p class="map-credit">
+        Map of Lindwurm © Corvus Belli, from the Warcrow press kit. Borders between nations are approximate.
+      </p>
+    </main>
+
+    <SiteFooter />
+
+    <script define:vars={{ placeList: places }}>
+      const frame = document.querySelector(".map-frame");
+      const svg = document.querySelector(".lindwurm-map");
+      const regionShapes = document.querySelectorAll("[data-region].map-region");
+      const placeMarkers = document.querySelectorAll(".map-place");
+      const panelSections = document.querySelectorAll("[data-panel]");
+
+      function select(id, { updateHash = true } = {}) {
+        const place = placeList.find((item) => item.id === id);
+        const regionId = place ? place.region : id;
+        const panel = document.querySelector(`[data-panel="${regionId}"]`) ?? document.querySelector('[data-panel=""]');
+        const activeRegion = panel.dataset.panel;
+
+        panelSections.forEach((section) => (section.hidden = section !== panel));
+        regionShapes.forEach((shape) => shape.classList.toggle("is-active", shape.dataset.region === activeRegion));
+        placeMarkers.forEach((marker) => marker.classList.toggle("is-active", marker.dataset.place === place?.id));
+
+        const items = panel.querySelectorAll("[data-event-place]");
+        let shown = 0;
+        items.forEach((item) => {
+          const visible = !place || item.dataset.eventPlace === place.id;
+          item.hidden = !visible;
+          if (visible) shown += 1;
+        });
+
+        const note = panel.querySelector(".map-filter-note");
+        if (note) {
+          note.hidden = !place;
+          if (place) note.querySelector("span").textContent = `Events in ${place.name}`;
+        }
+        const empty = panel.querySelector(".map-empty");
+        if (empty) {
+          empty.hidden = shown > 0;
+          empty.textContent = place ? `No chronicles recorded in ${place.name} yet.` : "No chronicles recorded here yet.";
+        }
+
+        const regionShape = document.querySelector(`.map-region[data-region="${activeRegion}"]`);
+        const box = regionShape?.getBBox();
+        const centerX = place ? place.x : box ? box.x + box.width / 2 : null;
+        if (centerX !== null && frame.scrollWidth > frame.clientWidth) {
+          const scale = frame.scrollWidth / svg.viewBox.baseVal.width;
+          frame.scrollTo({ left: centerX * scale - frame.clientWidth / 2, behavior: updateHash ? "smooth" : "auto" });
+        }
+
+        if (updateHash) history.replaceState(null, "", id ? `#${id}` : location.pathname);
+      }
+
+      function bindActivation(element, getId) {
+        element.addEventListener("click", (event) => {
+          event.stopPropagation();
+          select(getId());
+        });
+        element.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            select(getId());
+          }
+        });
+      }
+
+      regionShapes.forEach((shape) => bindActivation(shape, () => shape.dataset.region));
+      placeMarkers.forEach((marker) => bindActivation(marker, () => marker.dataset.place));
+      document.querySelectorAll("[data-select]").forEach((button) => {
+        button.addEventListener("click", () => select(button.dataset.select));
+      });
+
+      select(decodeURIComponent(location.hash.slice(1)), { updateHash: false });
+    </script>
+  </body>
+</html>
