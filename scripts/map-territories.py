@@ -58,6 +58,16 @@ yy,xx=np.mgrid[0:h,0:w]
 lab[(lab==5)&(xx>1690)&(yy>760)&(yy<1150)]=8
 # the ochre lands north of the Sÿenann forest belong to no one (Toni)
 lab[(lab==4)&(xx>1550)&(yy<520)]=5
+# Mounthaven holds nothing east of the southern Sÿenann forest (Toni)
+lab[(lab==3)&(xx>1200)&(yy>850)]=4
+# thin orange strips along the coasts are shading, not mountains
+n,cc,st,_=cv2.connectedComponentsWithStats((lab==3).astype(np.uint8))
+for i in range(1,n):
+  comp=(cc==i).astype(np.uint8)
+  cs,_=cv2.findContours(comp,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+  per=sum(cv2.arcLength(c,True) for c in cs)
+  if st[i,4]/per<9: lab[comp==1]=0
+lab=fill(lab)
 
 import json
 ids={2:"northern-tribes",3:"mounthaven",4:"hegemony-of-embersig",6:"feudom",7:"syenann",8:"merchants-alliance",9:"assail"}
