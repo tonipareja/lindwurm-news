@@ -2,13 +2,15 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteMeta from "../components/SiteMeta.astro";
+import ImageLightbox from "../components/ImageLightbox.astro";
 import { news } from "../data/news";
-import { MAP_IMAGE, regions, places, events, relatedPosts } from "../data/lindwurm-map";
+import { MAP_IMAGE, regions, places, events, relatedPosts, unplaced } from "../data/lindwurm-map";
 import territories from "../data/lindwurm-territories.json";
 import "../styles/global.css";
 
 const territoryPaths: Record<string, string> = territories;
 
+const isUrl = (source?: string) => !!source && /^https?:/.test(source);
 const placeName = (id?: string) => places.find((place) => place.id === id)?.name;
 
 const panels = regions.map((region) => ({
@@ -94,7 +96,16 @@ const panels = regions.map((region) => ({
                   >
                     <title>{place.name}</title>
                     <circle class="map-place-hit" r="26" />
-                    <circle class="map-place-ring" r="13" />
+                    {place.kind === "landmark" ? (
+                      <>
+                        <rect class="map-place-ring" x="-10" y="-10" width="20" height="20" transform="rotate(45)" />
+                        <text class="map-landmark-label" x="18" y="7">
+                          {place.name}
+                        </text>
+                      </>
+                    ) : (
+                      <circle class="map-place-ring" r="13" />
+                    )}
                   </g>
                 ))
               }
@@ -121,6 +132,18 @@ const panels = regions.map((region) => ({
                 ))
               }
             </ul>
+            <h3>Not yet on the map</h3>
+            {
+              unplaced.map((faction) => (
+                <div class="map-unplaced">
+                  <img src={faction.figure} alt={`${faction.name} pin-up art`} loading="lazy" />
+                  <div>
+                    <strong>{faction.name}</strong>
+                    <p>{faction.text}</p>
+                  </div>
+                </div>
+              ))
+            }
           </section>
 
           {
@@ -129,7 +152,17 @@ const panels = regions.map((region) => ({
                 <button class="map-back" type="button" data-select="">
                   All regions
                 </button>
-                <h2>{region.name}</h2>
+                {region.art ? (
+                  <div class="map-art">
+                    <img class="map-art-landscape" src={region.art.landscape} alt="" loading="lazy" />
+                    {region.art.figure && (
+                      <img class="map-art-figure" src={region.art.figure} alt="" loading="lazy" />
+                    )}
+                    <h2>{region.name}</h2>
+                  </div>
+                ) : (
+                  <h2>{region.name}</h2>
+                )}
                 <p>{region.summary}</p>
 
                 {region.places.length > 0 && (
@@ -142,6 +175,40 @@ const panels = regions.map((region) => ({
                   </div>
                 )}
 
+                {region.places
+                  .filter((place) => place.text || place.image || place.plans)
+                  .map((place) => (
+                    <div class="map-place-info" data-place-info={place.id} data-lightbox-group hidden>
+                      <h3>{place.name}</h3>
+                      {place.image && (
+                        <figure>
+                          <img src={place.image.src} alt={place.image.alt} loading="lazy" />
+                          {place.image.caption && <figcaption>{place.image.caption}</figcaption>}
+                        </figure>
+                      )}
+                      {place.text && <p>{place.text}</p>}
+                      {place.plans && (
+                        <div class="map-plans">
+                          {place.plans.map((plan) => (
+                            <figure>
+                              <img src={plan.src} alt={plan.alt} loading="lazy" />
+                              <figcaption>{plan.caption}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                      {place.plans && <small class="map-hint">Click a plan to open it full screen.</small>}
+                      {place.source &&
+                        (isUrl(place.source) ? (
+                          <a class="map-source" href={place.source} rel="noopener" target="_blank">
+                            Source
+                          </a>
+                        ) : (
+                          <small class="map-source">Source: {place.source}</small>
+                        ))}
+                    </div>
+                  ))}
+
                 <h3>Chronicles</h3>
                 <p class="map-filter-note" hidden>
                   <span />
@@ -152,12 +219,19 @@ const panels = regions.map((region) => ({
                 {region.events.length > 0 ? (
                   <ol class="map-events">
                     {region.events.map((event) => (
-                      <li data-event-place={event.place ?? ""}>
+                      <li data-event-place={event.place ?? ""} data-lightbox-group>
                         {(event.when || event.place) && (
                           <small>{[placeName(event.place), event.when].filter(Boolean).join(" · ")}</small>
                         )}
                         <strong>{event.title}</strong>
+                        {event.image && (
+                          <figure>
+                            <img src={event.image.src} alt={event.image.alt} loading="lazy" />
+                            {event.image.caption && <figcaption>{event.image.caption}</figcaption>}
+                          </figure>
+                        )}
                         <p>{event.text}</p>
+                        {event.source && !isUrl(event.source) && <small class="map-source">Source: {event.source}</small>}
                         {event.post && (
                           <a class="text-link" href={`/news/${event.post}/`}>
                             Read on the Herald
@@ -170,6 +244,20 @@ const panels = regions.map((region) => ({
                 <p class="map-empty" hidden={region.events.length > 0}>
                   No chronicles recorded here yet.
                 </p>
+
+                {region.gallery && (
+                  <>
+                    <h3>Places of {region.name}</h3>
+                    <div class="map-gallery" data-lightbox-group>
+                      {region.gallery.map((image) => (
+                        <figure>
+                          <img src={image.src} alt={image.alt} loading="lazy" />
+                          <figcaption>{image.caption}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </>
+                )}
 
                 {region.posts.length > 0 && (
                   <>
@@ -196,11 +284,13 @@ const panels = regions.map((region) => ({
       </div>
 
       <p class="map-credit">
-        Map of Lindwurm © Corvus Belli, from the Warcrow press kit. Borders between nations are approximate.
+        Map of Lindwurm and illustrations © Corvus Belli, from the Warcrow press kit. Borders between nations are
+        approximate, and so are the places that the map does not show.
       </p>
     </main>
 
     <SiteFooter />
+    <ImageLightbox />
 
     <script define:vars={{ placeList: places }}>
       const frame = document.querySelector(".map-frame");
@@ -218,6 +308,8 @@ const panels = regions.map((region) => ({
         panelSections.forEach((section) => (section.hidden = section !== panel));
         regionShapes.forEach((shape) => shape.classList.toggle("is-active", shape.dataset.region === activeRegion));
         placeMarkers.forEach((marker) => marker.classList.toggle("is-active", marker.dataset.place === place?.id));
+
+        panel.querySelectorAll("[data-place-info]").forEach((info) => (info.hidden = info.dataset.placeInfo !== place?.id));
 
         const items = panel.querySelectorAll("[data-event-place]");
         let shown = 0;
