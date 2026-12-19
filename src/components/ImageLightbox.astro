@@ -16,7 +16,7 @@
 
 <script>
   // Article pages and the home feed, which shows every post in full.
-  const SELECTOR = ".article-page article > img, .open-post > img, .copy img";
+  const SELECTOR = ".article-page article > img, .open-post > img, .copy img, .map-panel figure img";
 
   const dialog = document.querySelector<HTMLDialogElement>("dialog.lightbox");
   const images = Array.from(document.querySelectorAll<HTMLImageElement>(SELECTOR));
@@ -28,7 +28,7 @@
     const prev = dialog.querySelector<HTMLButtonElement>(".lightbox-prev")!;
     const next = dialog.querySelector<HTMLButtonElement>(".lightbox-next")!;
     const close = dialog.querySelector<HTMLButtonElement>(".lightbox-close")!;
-    // Arrows and swipes move between the images of the same post only.
+    // Arrows and swipes move between the images of the same post (or [data-lightbox-group]) only.
     let group: HTMLImageElement[] = images;
     let current = 0;
 
@@ -51,7 +51,7 @@
     };
 
     const open = (img: HTMLImageElement) => {
-      const article = img.closest("article");
+      const article = img.closest("article, [data-lightbox-group]");
       group = article ? images.filter((other) => article.contains(other)) : images;
       const multiple = group.length > 1;
       prev.hidden = !multiple;
