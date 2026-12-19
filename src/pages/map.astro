@@ -4,10 +4,10 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteMeta from "../components/SiteMeta.astro";
 import { news } from "../data/news";
 import { MAP_IMAGE, regions, places, events, relatedPosts } from "../data/lindwurm-map";
+import territories from "../data/lindwurm-territories.json";
 import "../styles/global.css";
 
-const toPath = (shapes: [number, number][][]) =>
-  shapes.map((points) => `M${points.map(([x, y]) => `${x},${y}`).join("L")}Z`).join(" ");
+const territoryPaths: Record<string, string> = territories;
 
 const placeName = (id?: string) => places.find((place) => place.id === id)?.name;
 
@@ -53,7 +53,7 @@ const panels = regions.map((region) => ({
                 regions.map((region) => (
                   <path
                     class="map-region"
-                    d={toPath(region.shapes)}
+                    d={territoryPaths[region.id] ?? ""}
                     data-region={region.id}
                     tabindex="0"
                     role="button"
@@ -66,23 +66,18 @@ const panels = regions.map((region) => ({
             </g>
             <g class="map-labels" aria-hidden="true">
               {
-                regions.map((region) => (
-                  <text class="map-label" x={region.label[0]} y={region.label[1]} text-anchor="middle">
-                    {region.name}
-                  </text>
-                ))
-              }
-              {
-                places.map((place) => (
-                  <text
-                    class="map-place-label"
-                    x={place.x > 1600 ? place.x - 24 : place.x + 24}
-                    y={place.y + 8}
-                    text-anchor={place.x > 1600 ? "end" : "start"}
-                  >
-                    {place.name}
-                  </text>
-                ))
+                regions.map(
+                  (region) =>
+                    region.label && (
+                      <text class="map-label" y={region.label[1]} text-anchor="middle">
+                        {region.name.split(" ").map((word, index) => (
+                          <tspan x={region.label![0]} dy={index === 0 ? 0 : "1.1em"}>
+                            {word}
+                          </tspan>
+                        ))}
+                      </text>
+                    ),
+                )
               }
             </g>
             <g class="map-places">

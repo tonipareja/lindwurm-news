@@ -1095,10 +1095,10 @@ html:has(.lightbox[open]) {
 }
 
 .map-region {
+  fill-rule: evenodd;
   fill: rgba(213, 183, 107, 0);
   stroke: rgba(213, 183, 107, 0);
-  stroke-width: 4;
-  stroke-dasharray: 14 8;
+  stroke-width: 3;
   stroke-linejoin: round;
   cursor: pointer;
   transition: fill 0.2s ease, stroke 0.2s ease;
@@ -1106,14 +1106,14 @@ html:has(.lightbox[open]) {
 
 .map-region:hover,
 .map-region:focus-visible {
-  fill: rgba(213, 183, 107, 0.16);
-  stroke: rgba(213, 183, 107, 0.7);
+  fill: rgba(141, 43, 38, 0.22);
+  stroke: rgba(141, 43, 38, 0.75);
   outline: none;
 }
 
 .map-region.is-active {
-  fill: rgba(213, 183, 107, 0.22);
-  stroke: var(--gold);
+  fill: rgba(141, 43, 38, 0.38);
+  stroke: var(--red);
 }
 
 .map-place {
@@ -1310,7 +1310,7 @@ html:has(.lightbox[open]) {
 
 .map-label {
   fill: #f3eee2;
-  font-size: 44px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

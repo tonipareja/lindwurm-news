@@ -1,8 +1,9 @@
 /**
  * Data for the interactive map of Lindwurm (/map/).
  *
- * Coordinates are pixels on the map image (public/images/map/lindwurm-map.webp, 1920 x 1080).
- * The map has no names or borders, so region shapes are approximate.
+ * Coordinates are pixels on the map image (public/images/map/lindwurm-map.webp, 1920 x 1377).
+ * Region shapes come from the colours of the map: see scripts/map-territories.py, which writes
+ * lindwurm-territories.json.
  *
  * To add a lore event, add an entry to `events` with the region it happened in and,
  * if it happened in a named city, the place id. `post` links a Lindwurm Herald article
@@ -12,7 +13,7 @@
 export const MAP_IMAGE = {
   src: "/images/map/lindwurm-map.webp",
   width: 1920,
-  height: 1080,
+  height: 1377,
 };
 
 export type MapRegion = {
@@ -20,10 +21,8 @@ export type MapRegion = {
   name: string;
   /** Short description shown when the region is selected. */
   summary: string;
-  /** Where the region's name is written on the map. */
-  label: [number, number];
-  /** One or more polygons, each a list of [x, y] points. */
-  shapes: [number, number][][];
+  /** Where to write the region's name, for regions the map does not name. */
+  label?: [number, number];
   /** Official page about this nation, if any. */
   source?: string;
 };
@@ -61,10 +60,6 @@ export const regions: MapRegion[] = [
     summary:
       "The Boreal Lands and the coast of Grjotgard, held for centuries by the orcs and varank of the Northern Tribes. From the cold north they raid humans, dwarves and elves alike.",
     source: `${NATION}/northern-tribes`,
-    label: [820, 90],
-    shapes: [
-      [[380, 0], [1920, 0], [1920, 100], [1700, 150], [1600, 170], [1350, 200], [1280, 260], [1150, 330], [1000, 400], [850, 440], [770, 470], [720, 440], [660, 400], [560, 280], [420, 250]],
-    ],
   },
   {
     id: "mounthaven",
@@ -72,10 +67,6 @@ export const regions: MapRegion[] = [
     summary:
       "The smallest nation of Lindwurm. Its dwarves live in villages, towns and cities along the mountain ranges, reaching deep into the caverns, devoted to their ancestors and to the Master Plan for the Last War.",
     source: `${NATION}/mounthaven`,
-    label: [330, 430],
-    shapes: [
-      [[60, 440], [200, 420], [300, 330], [420, 280], [550, 330], [640, 400], [690, 425], [720, 480], [760, 520], [700, 580], [620, 600], [560, 620], [450, 640], [350, 600], [250, 640], [100, 600]],
-    ],
   },
   {
     id: "feudom",
@@ -83,10 +74,6 @@ export const regions: MapRegion[] = [
     summary:
       "The human kingdom founded by descendants of the ancient Widhta tribes after the fall of the elven empire of Gae Assail. Its knights and priestesses fight under the Moon Goddesses.",
     source: `${NATION}/feudom`,
-    label: [990, 500],
-    shapes: [
-      [[560, 620], [700, 580], [760, 520], [850, 440], [1000, 400], [1150, 330], [1280, 260], [1300, 320], [1260, 450], [1180, 550], [1050, 600], [900, 620], [860, 700], [950, 700], [1100, 690], [1200, 670], [1300, 640], [1310, 760], [1150, 790], [1000, 780], [880, 720], [850, 800], [760, 900], [650, 880], [600, 760]],
-    ],
   },
   {
     id: "hegemony-of-embersig",
@@ -94,23 +81,13 @@ export const regions: MapRegion[] = [
     summary:
       "The largest empire of Lindwurm: young, expanding and held together by the Black Legion, its diplomats and its spies. Aestari elves and Ghent dwarves live within its borders.",
     source: `${NATION}/hegemony-of-embersig`,
-    label: [370, 990],
-    shapes: [
-      [[0, 620], [100, 600], [250, 640], [350, 600], [450, 640], [560, 620], [600, 760], [650, 880], [760, 900], [850, 880], [950, 890], [1000, 1080], [0, 1080]],
-    ],
   },
   {
     id: "syenann",
     name: "Sÿenann",
     summary:
-      "The Great Forest spreads across the land and borders every nation. Its elves are the only beings able to cross its Light Gates, and they settled there after the civil war that ended Gae Assail.",
+      "The Great Forest spreads across Lindwurm and borders every nation. Its elves are the only beings able to cross its Light Gates, and they settled there after the civil war that ended Gae Assail.",
     source: `${NATION}/syenann`,
-    label: [1765, 390],
-    shapes: [
-      [[1600, 180], [1700, 150], [1920, 100], [1920, 860], [1650, 850], [1640, 740], [1750, 650], [1830, 560], [1760, 450], [1720, 320], [1640, 250]],
-      [[1000, 1080], [1010, 950], [1060, 890], [1150, 880], [1240, 920], [1260, 1000], [1240, 1080]],
-      [[200, 660], [290, 640], [370, 680], [380, 800], [350, 900], [250, 900], [200, 820]],
-    ],
   },
   {
     id: "assail",
@@ -118,31 +95,25 @@ export const regions: MapRegion[] = [
     summary:
       "The greatest island of the central archipelago, largely feudal. Half of it lies under the Fog, the reddish and deadly Mist of Lindwurm. The capital of the ancient Elven Empire once stood here.",
     source: `${NEWS}/geography-of-lindwurm`,
-    label: [1440, 690],
-    shapes: [
-      [[1320, 350], [1400, 340], [1470, 420], [1520, 500], [1560, 450], [1620, 500], [1720, 540], [1700, 620], [1600, 640], [1560, 700], [1450, 770], [1350, 790], [1310, 700], [1310, 560], [1350, 450]],
-    ],
+    label: [1560, 560],
   },
   {
     id: "merchants-alliance",
     name: "Merchants' Alliance",
     summary:
-      "The southern deserts, where the Merchants' Alliance holds power over the lands bathed by the Golden Sea. The Serpent's Path crosses the Baklhia Desert.",
+      "The lands of the south-east, where the Merchants' Alliance holds power over the lands bathed by the Golden Sea. The map does not name them yet: these borders are a guess.",
     source: `${NEWS}/geography-of-lindwurm`,
-    label: [1450, 1010],
-    shapes: [
-      [[1240, 1080], [1260, 1000], [1260, 900], [1400, 880], [1650, 870], [1700, 1080]],
-    ],
+    label: [1755, 1030],
   },
 ];
 
 export const places: MapPlace[] = [
-  { id: "knoll", name: "Knoll", x: 705, y: 415, region: "northern-tribes" },
-  { id: "brunna", name: "Brunna", x: 735, y: 505, region: "mounthaven" },
-  { id: "havraincourt", name: "Havraincourt", x: 695, y: 690, region: "feudom" },
-  { id: "arkhadja", name: "Arkhadja", x: 420, y: 840, region: "hegemony-of-embersig" },
-  { id: "nemed", name: "Nemed", x: 1840, y: 520, region: "syenann" },
-  { id: "hawthorn-point", name: "Hawthorn Point", x: 1615, y: 622, region: "assail" },
+  { id: "knoll", name: "Knoll", x: 662, y: 418, region: "northern-tribes" },
+  { id: "brunna", name: "Brunna", x: 728, y: 525, region: "mounthaven" },
+  { id: "havraincourt", name: "Havraincourt", x: 670, y: 705, region: "feudom" },
+  { id: "arkhadja", name: "Arkhadja", x: 434, y: 916, region: "hegemony-of-embersig" },
+  { id: "nemed", name: "Nemed", x: 1856, y: 561, region: "syenann" },
+  { id: "hawthorn-point", name: "Hawthorn Point", x: 1701, y: 610, region: "assail" },
 ];
 
 export const events: MapEvent[] = [
